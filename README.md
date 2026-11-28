@@ -22,15 +22,29 @@ There are three ways to use it, from easiest to most hands-on:
 
 ## Add it to a project
 
-Copy this folder into your project, or install it from a git URL once it is in a repository:
+From GitHub, with npm (any project with a bundler: Vite, webpack, Next.js...):
 
 ```bash
-npm install ./marshmallow-cloud
+npm install github:thetinywisdom/pixel-cloud
 ```
 
-Then `import ... from 'marshmallow-cloud'` (with a bundler), or import `marshmallow-cloud/src/cloud.js` by
-path in plain HTML. The pages must be served over http(s), not opened as `file://`, because browsers only
-load ES modules over http.
+```js
+import { createCloud } from 'marshmallow-cloud';
+import 'marshmallow-cloud/element';          // for the <marshmallow-cloud> tag
+```
+
+In a plain HTML page, straight from a CDN (works while the repository is public; pin a version tag so the
+page never changes under you):
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/gh/thetinywisdom/pixel-cloud@v1.0.0/src/element.js"></script>
+<script type="module">
+  import { createCloud } from 'https://cdn.jsdelivr.net/gh/thetinywisdom/pixel-cloud@v1.0.0/src/cloud.js';
+</script>
+```
+
+Or copy the folder into your project and import `src/cloud.js` by path. Pages must be served over
+http(s), not opened as `file://`, because browsers only load ES modules over http.
 
 ## 1. The HTML tag
 

@@ -16,5 +16,6 @@
     "test": "node test/frames.test.cjs && node test/behaviour.test.cjs && node test/examples.test.cjs",
     "build": "python3 tools/build_all.py"
   },
+  "repository": { "type": "git", "url": "https://github.com/thetinywisdom/pixel-cloud.git" },
   "keywords": ["pixel-art", "sprite", "character", "canvas", "game", "mascot"]
 }
