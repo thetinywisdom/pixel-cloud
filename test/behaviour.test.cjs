@@ -3,7 +3,7 @@ const { openPage, chromium } = require('./serve.cjs');
 (async () => {
   const b = await chromium.launch();
   const path = require('path'), A = path.resolve(__dirname, '../assets');
-  const p = await openPage(b, '/test/blank.html', { '/kit/': path.join(A, 'normal'), '/kit/tiny/': path.join(A, 'tiny') });
+  const p = await openPage(b, '/test/blank.html', { '/kit/': path.join(A, 'default'), '/kit/tiny/': path.join(A, 'tiny') });
   const r = await p.evaluate(async () => {
     const { createCloud, directionFor, animationNames } = await import('/src/cloud.js');
     const out = {}; let t = 0; const now = () => t;
@@ -17,10 +17,10 @@ const { openPage, chromium } = require('./serve.cjs');
     c.face('down'); out.faceDown = c.animation;
     let called = false; c.play('wave', { once: true, then: () => { called = true; } }); step(1300); out.thenFn = called;
     out.dirs = [[0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [-1, -1]].map(([x, y]) => directionFor(x, y));
-    out.counts = { normal: animationNames('normal').length, tiny: animationNames('tiny').length, emotes: animationNames('tiny', 'emote') };
+    out.counts = { default: animationNames('default').length, tiny: animationNames('tiny').length, emotes: animationNames('tiny', 'emote') };
     // items: drawing the pebble through the library must equal the kit's pebble sheet
     out.items = {};
-    for (const [size, kit] of [['normal', '/kit/'], ['tiny', '/kit/tiny/']]) {
+    for (const [size, kit] of [['default', '/kit/'], ['tiny', '/kit/tiny/']]) {
       const meta = await (await fetch(kit + 'png/sheets.json')).json(), def = meta.sheets['pickup-pebble'];
       const img = new Image(); img.src = `${kit}png/babyblue/pickup-pebble.png`; await img.decode();
       const sg = new OffscreenCanvas(img.width, img.height).getContext('2d'); sg.drawImage(img, 0, 0);

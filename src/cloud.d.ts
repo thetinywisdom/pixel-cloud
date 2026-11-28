@@ -1,6 +1,6 @@
-// Types for marshmallow-cloud (src/cloud.js).
+// Types for pixel-cloud (src/cloud.js).
 
-export type Size = 'normal' | 'tiny';
+export type Size = 'default' | 'tiny';
 export type Direction = 'down' | 'down-right' | 'right' | 'up-right' | 'up' | 'up-left' | 'left' | 'down-left';
 export type Group = 'basic' | 'emote' | 'expression' | 'pickup' | 'walk' | 'face' | 'turn';
 export interface CustomColor { light?: string; mid?: string; shade?: string; mouth?: string; limbs?: string }

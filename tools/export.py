@@ -1,9 +1,9 @@
-"""Packages the Marshmallow cloud for reuse.
-    python3 export.py        the normal cloud  -> dist/
-    python3 export.py tiny   the tiny cloud    -> dist/tiny/   (run after the normal one)
+"""Packages the pixel cloud for reuse.
+    python3 export.py        the default size  -> dist/
+    python3 export.py tiny   the tiny size     -> dist/tiny/   (run after the default one)
 Writes cloud.css, PNG sprite sheets (+ JSON timing), app files, examples and the source."""
 import contextlib, io, json, os, shutil, sys
-SIZE = sys.argv[1] if len(sys.argv) > 1 else "normal"
+SIZE = sys.argv[1] if len(sys.argv) > 1 else "default"
 HERE = os.path.dirname(os.path.abspath(__file__))
 with contextlib.redirect_stdout(io.StringIO()):
     if SIZE == "tiny":
@@ -17,8 +17,8 @@ for _n in ("PROPS anchor_of item_shadow item_css PICKUP FULL_STEPS timeline STOR
 from build import MM
 from PIL import Image
 
-OUT = "dist" if SIZE == "normal" else "dist/tiny"
-if SIZE == "normal":       # keep a tiny export that is already there
+OUT = "dist" if SIZE == "default" else "dist/tiny"
+if SIZE == "default":      # keep a tiny export that is already there
     for _p in os.listdir(OUT) if os.path.isdir(OUT) else []:
         if _p != "tiny": shutil.rmtree(f"{OUT}/{_p}") if os.path.isdir(f"{OUT}/{_p}") else os.remove(f"{OUT}/{_p}")
 else:
@@ -52,7 +52,7 @@ SETS["turn"] = timed([(i * 12.5, compose_turn(t)) for i, (t, _) in enumerate(VIE
 # ── cloud.css ──
 def mm_vars(c): return f"--t1: {c[2]}; --t2: {c[3]}; --t3: {c[4]}; --k: {c[5]}; --limb: {c[6]};"
 BB = next(c for c in MM if c[0] == "babyblue")
-css = [f"""/* Marshmallow cloud · pure CSS sprite
+css = [f"""/* Pixel cloud · pure CSS sprite
    Usage:  <div class="cloud cloud--idle"></div>
    Size:   set --cloud-px (one sprite pixel) on .cloud or any parent. Default 4px; use whole numbers.
    Color:  add a colorway class, e.g. cloud--lavender, or set --t1 --t2 --t3 --k --limb yourself.
@@ -349,7 +349,7 @@ def handoff():
     | carry | {HCLIPS['carry (loop)'][0]}-{HCLIPS['carry (loop)'][1]} | Loop instead of idle while it carries the item |
     """)
 
-if SIZE == "normal": handoff()
+if SIZE == "default": handoff()
 
 # ── source ──
 for f in ("engine.py", "build.py", "anim.py", "export.py") + (("tinyanim.py",) if SIZE == "tiny" else ()):
@@ -357,11 +357,11 @@ for f in ("engine.py", "build.py", "anim.py", "export.py") + (("tinyanim.py",) i
     shutil.copy(src, f"{OUT}/source/{f}")
 
 names = list(SETS)
-open(f"{OUT}/README.md", "w").write(f"""# Marshmallow cloud
+open(f"{OUT}/README.md", "w").write(f"""# Pixel cloud
 
 A pixel-art cloud character in four reusable forms.
 
-There are two sizes. This folder is the **normal** cloud (60 x 38 frames, about 29 px tall). The
+There are two sizes. This folder is the **default** size (60 x 38 frames, about 29 px tall). The
 **tiny** cloud, sized for small pixel towns (36 x 28 frames, 15 px tall standing, 16 at most), is in
 `tiny/`, with the same animations, names and formats.
 
@@ -461,19 +461,19 @@ python3 export.py    # rebuilds dist/ (CSS, PNGs, JSON)
 print("done")
 
 if SIZE == "tiny":
-    open(f"{OUT}/README.md", "w").write(f"""# Marshmallow cloud: tiny
+    open(f"{OUT}/README.md", "w").write(f"""# Pixel cloud: tiny
 
 The town-sized cloud: **15 px tall standing, 16 px at most** (breathing in), about 18 px wide, for pixel
-worlds where a person is around 5 x 15 px. Every animation of the normal cloud is here, drawn natively at
+worlds where a person is around 5 x 15 px. Every animation of the default size is here, drawn natively at
 this size (not shrunk), with the same names, timings and item anchors.
 
 - **Frames are {W} x {H} px.** The feet are on the bottom row and the body is centred on column {W // 2}, so
   anchor each frame at ({W // 2}, {H}): its bottom-centre. The extra room above is for jumps, raised hands and
   the little symbols (hearts, Zs, the question mark).
-- Everything works like the normal kit (see `../README.md`): `cloud.css`, `png/<colorway>/` sheets with
+- Everything works like the default kit (see `../README.md`): `cloud.css`, `png/<colorway>/` sheets with
   `png/sheets.json`, `app/<colorway>/` animated files with `app/animations.json`, and the items.
 - Items are tiny too (`png/items/`): {", ".join(PROPS)}, 2 to 3 px wide. Draw any item at the item anchors.
 - To change it: the tiny drawing rules (sizes, mittens, gestures, mouths, symbols, items) are in
-  `source/tinyanim.py`; the animations themselves come from `source/anim.py`, shared with the normal cloud.
+  `source/tinyanim.py`; the animations themselves come from `source/anim.py`, shared with the default size.
   Rebuild with `python3 export.py && python3 export.py tiny`.
 """)

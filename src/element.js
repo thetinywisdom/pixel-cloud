@@ -1,10 +1,10 @@
-// <marshmallow-cloud>: the cloud as an HTML tag. Import this file once, then:
+// <pixel-cloud>: the cloud as an HTML tag. Import this file once, then:
 //
-//   <marshmallow-cloud size="tiny" anim="wave" color="peach" scale="4"></marshmallow-cloud>
+//   <pixel-cloud size="tiny" anim="wave" color="peach" scale="4"></pixel-cloud>
 //
 // Attributes (all optional, all live):
-//   size   normal | tiny                       anim   any animation name (default idle)
-//   color  a colorway name                     scale  whole-number enlargement (default 4 tiny, 2 normal)
+//   size   default | tiny                      anim   any animation name (default idle)
+//   color  a colorway name                     scale  whole-number enlargement (default 2, or 4 for tiny)
 //   item   a built-in item name, for the pick-up animations
 //   dir    a direction to face (down, down-right, right ... down-left)
 //   once   play the animation once, then stand   paused   freeze it
@@ -12,7 +12,7 @@
 
 import { createCloud } from './cloud.js';
 
-class MarshmallowCloud extends HTMLElement {
+class PixelCloud extends HTMLElement {
   static get observedAttributes() { return ['size', 'anim', 'color', 'scale', 'item', 'dir', 'once', 'paused']; }
   constructor() {
     super();
@@ -20,14 +20,14 @@ class MarshmallowCloud extends HTMLElement {
     root.innerHTML = '<style>:host{display:inline-block;line-height:0}canvas{image-rendering:pixelated;image-rendering:crisp-edges}</style><canvas part="canvas"></canvas>';
     this.canvas = root.querySelector('canvas');
     this.ctx = this.canvas.getContext('2d');
-    this.cloud = createCloud({ size: this.getAttribute('size') || 'normal' });
+    this.cloud = createCloud({ size: this.getAttribute('size') || 'default' });
     this.tick = this.tick.bind(this);
   }
   connectedCallback() { this.apply(); this.raf = requestAnimationFrame(this.tick); }
   disconnectedCallback() { cancelAnimationFrame(this.raf); }
   attributeChangedCallback() { if (this.isConnected) this.apply(); }
   apply() {
-    const c = this.cloud, size = this.getAttribute('size') || 'normal';
+    const c = this.cloud, size = this.getAttribute('size') || 'default';
     if (c.size !== size) c.setSize(size);
     c.setColor(this.getAttribute('color') || 'babyblue');
     c.setItem(this.getAttribute('item') || null);
@@ -46,5 +46,5 @@ class MarshmallowCloud extends HTMLElement {
     this.cloud.draw(this.ctx, this.canvas.width / 2, this.canvas.height, { scale: this.scale });
   }
 }
-if (!customElements.get('marshmallow-cloud')) customElements.define('marshmallow-cloud', MarshmallowCloud);
-export default MarshmallowCloud;
+if (!customElements.get('pixel-cloud')) customElements.define('pixel-cloud', PixelCloud);
+export default PixelCloud;

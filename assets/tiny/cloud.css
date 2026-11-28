@@ -1,4 +1,4 @@
-/* Marshmallow cloud · pure CSS sprite
+/* Pixel cloud · pure CSS sprite
    Usage:  <div class="cloud cloud--idle"></div>
    Size:   set --cloud-px (one sprite pixel) on .cloud or any parent. Default 4px; use whole numbers.
    Color:  add a colorway class, e.g. cloud--lavender, or set --t1 --t2 --t3 --k --limb yourself.

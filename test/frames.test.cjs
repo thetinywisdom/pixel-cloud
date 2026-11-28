@@ -3,11 +3,11 @@ const { openPage, chromium } = require('./serve.cjs');
 (async () => {
   const b = await chromium.launch();
   const path = require('path'), A = path.resolve(__dirname, '../assets');
-  const p = await openPage(b, '/test/blank.html', { '/kit/': path.join(A, 'normal'), '/kit/tiny/': path.join(A, 'tiny') });
+  const p = await openPage(b, '/test/blank.html', { '/kit/': path.join(A, 'default'), '/kit/tiny/': path.join(A, 'tiny') });
   const res = await p.evaluate(async () => {
     const { createCloud } = await import('/src/cloud.js');
     const out = [];
-    for (const [size, kit] of [['normal', '/kit/'], ['tiny', '/kit/tiny/']]) {
+    for (const [size, kit] of [['default', '/kit/'], ['tiny', '/kit/tiny/']]) {
       const meta = await (await fetch(kit + 'png/sheets.json')).json();
       for (const color of ['babyblue', 'lavender', 'cocoa']) {
         let checked = 0, bad = [];

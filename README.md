@@ -1,10 +1,10 @@
-# Marshmallow cloud
+# Pixel cloud
 
 A pixel-art cloud character with a mouth and no eyes, in two sizes:
 
 | Size | Frame | Standing height | For |
 |---|---|---|---|
-| `normal` | 60 × 38 px | about 29 px | apps, mascots, bigger pixel art |
+| `default` | 60 × 38 px | about 29 px | apps, mascots, bigger pixel art |
 | `tiny` | 36 × 28 px | 15 px (16 at most) | small pixel towns, where a person is about 5 × 15 px |
 
 Both sizes have the same 41 animations: idle, an 8-direction walk and standing views, a full turnaround,
@@ -14,7 +14,7 @@ up any item (pick up, show, keep, carry). 8 colorways, baby blue by default, or 
 
 There are three ways to use it, from easiest to most hands-on:
 
-1. **An HTML tag**: `<marshmallow-cloud anim="wave">`, for web pages.
+1. **An HTML tag**: `<pixel-cloud anim="wave">`, for web pages.
 2. **A JavaScript library**: draw it on any `<canvas>` in your game loop. No dependencies, no image files to
    host: the frames are inside the library (about 70 KB for both sizes).
 3. **Art files** in `assets/`: PNG sprite sheets with timing JSON for game engines (Unity, Godot, Phaser,
@@ -29,8 +29,8 @@ npm install github:thetinywisdom/pixel-cloud
 ```
 
 ```js
-import { createCloud } from 'marshmallow-cloud';
-import 'marshmallow-cloud/element';          // for the <marshmallow-cloud> tag
+import { createCloud } from 'pixel-cloud';
+import 'pixel-cloud/element';          // for the <pixel-cloud> tag
 ```
 
 In a plain HTML page, straight from a CDN (works while the repository is public):
@@ -52,21 +52,21 @@ http(s), not opened as `file://`, because browsers only load ES modules over htt
 ## 1. The HTML tag
 
 ```html
-<script type="module" src="marshmallow-cloud/src/element.js"></script>
+<script type="module" src="pixel-cloud/src/element.js"></script>
 
-<marshmallow-cloud anim="wave"></marshmallow-cloud>
-<marshmallow-cloud size="tiny" anim="love" color="peach" scale="6"></marshmallow-cloud>
-<marshmallow-cloud anim="pickup" item="apple" once></marshmallow-cloud>
+<pixel-cloud anim="wave"></pixel-cloud>
+<pixel-cloud size="tiny" anim="love" color="peach" scale="6"></pixel-cloud>
+<pixel-cloud anim="pickup" item="apple" once></pixel-cloud>
 ```
 
 Attributes, all optional and all live (change them from script and the cloud follows):
 
 | Attribute | Values |
 |---|---|
-| `size` | `normal` (default) or `tiny` |
+| `size` | `default` (if left out) or `tiny` |
 | `anim` | any animation name, see below (default: idle) |
 | `color` | a colorway: `babyblue`, `strawberry`, `peach`, `lemon`, `matcha`, `mint`, `lavender`, `cocoa` |
-| `scale` | whole-number enlargement (default 2 for normal, 4 for tiny) |
+| `scale` | whole-number enlargement (2 unless set, 4 for tiny) |
 | `dir` | face a direction when there is no `anim` |
 | `item` | the item for the pick-up animations: `pebble`, `star`, `apple`, `coin`, `flower` |
 | `once` | play the animation once, then stand |
@@ -77,7 +77,7 @@ The tag's `.cloud` property is the library object below, for anything more.
 ## 2. The library
 
 ```js
-import { createCloud } from 'marshmallow-cloud';      // or './marshmallow-cloud/src/cloud.js'
+import { createCloud } from 'pixel-cloud';      // or './pixel-cloud/src/cloud.js'
 
 const cloud = createCloud({ size: 'tiny', color: 'babyblue' });
 
@@ -93,7 +93,7 @@ Use a canvas with `image-rendering: pixelated` and draw at whole-number scales s
 
 | Call | What it does |
 |---|---|
-| `createCloud({ size, color, item, anim, now })` | Makes a cloud. `color`: a colorway name or `{ light, mid, shade, mouth, limbs }`. `item`: a built-in item name or any image or canvas. `now`: your game's clock in ms, if you have one. |
+| `createCloud({ size, color, item, anim, now })` | Makes a cloud. `size`: `'default'` (if left out) or `'tiny'`. `color`: a colorway name or `{ light, mid, shade, mouth, limbs }`. `item`: a built-in item name or any image or canvas. `now`: your game's clock in ms, if you have one. |
 | `cloud.draw(ctx, x, y, { scale })` | Draws the current frame with the feet at (x, y) (bottom row on y − 1, centred on x). |
 | `cloud.play(name, { once, then })` | Plays an animation. Jumps, gestures and the pick-up play once by default and then stand; the rest loop. `then`: the animation to play afterwards, or a function. |
 | `cloud.move(dx, dy)` | Walks in the direction of (dx, dy), or stands facing the last direction when both are 0. Does not interrupt a play-once animation. |
@@ -118,8 +118,8 @@ cloud.play('keep-item', { then: 'carry-item' });      // puts it on its head, th
 ```
 
 The animations hold no item, only where it goes in each frame (on the ground between the feet, in the
-mitten, on the head), so any item works. Items about 3 px wide suit the tiny cloud, up to about 8 px the
-normal one.
+mitten, on the head), so any item works. Items about 3 px wide suit the tiny size, up to about 8 px the
+default size.
 
 ### In the tiny-characters town
 
@@ -142,7 +142,7 @@ you.draw = (g, s) => cloud.draw(g, s.x, s.y);
 
 ## 3. Art files for engines and apps
 
-`assets/normal/` and `assets/tiny/` each have:
+`assets/default/` and `assets/tiny/` each have:
 
 - `png/<colorway>/*.png`: sprite sheets, one animation per row, at 1x and 4x, with `png/sheets.json` (frame
   size, frame counts, per-frame durations in ms, item anchors). Slice into frame-size cells, anchor each at

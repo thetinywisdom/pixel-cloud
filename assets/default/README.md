@@ -1,10 +1,10 @@
-# Marshmallow cloud
+# Pixel cloud
 
 A pixel-art cloud character in four reusable forms.
 
-There are two sizes. This folder is the **normal** cloud (60 x 38 frames, about 29 px tall). The
+There are two sizes. This folder is the **default** size (60 x 38 frames, about 29 px tall). The
 **tiny** cloud, sized for small pixel towns (36 x 28 frames, 15 px tall standing, 16 at most), is in
-`tiny/`, with the same animations, names and formats.
+`../tiny/`, with the same animations, names and formats.
 
 ## 1. CSS (web pages, CSS-only)
 

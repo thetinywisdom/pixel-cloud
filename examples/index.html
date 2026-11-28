@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marshmallow cloud: gallery</title>
+<title>Pixel cloud: gallery</title>
 <style>
   body { margin: 0; padding: 24px; font: 15px/1.5 system-ui, sans-serif; background: #f4f2ee; color: #24212f; }
   h1 { margin: 0 0 4px; font-size: 26px; } h2 { margin: 28px 0 10px; font-size: 19px; }
@@ -15,13 +15,13 @@
 </style>
 </head>
 <body>
-<h1>Marshmallow cloud</h1>
-<p>Every animation, both sizes, drawn by <code>&lt;marshmallow-cloud&gt;</code>. Serve this folder's parent with any static server (ES modules do not load from <code>file://</code>).</p>
+<h1>Pixel cloud</h1>
+<p>Every animation, both sizes, drawn by <code>&lt;pixel-cloud&gt;</code>. Serve this folder's parent with any static server (ES modules do not load from <code>file://</code>).</p>
 <div class="bar">
   <label>Color <select id="color"></select></label>
   <label>Item <select id="item"></select></label>
 </div>
-<h2>Normal</h2><div class="grid" id="normal"></div>
+<h2>Default</h2><div class="grid" id="default"></div>
 <h2>Tiny</h2><div class="grid" id="tiny"></div>
 <script type="module">
   import '../src/element.js';
@@ -29,15 +29,15 @@
   const color = document.querySelector('#color'), item = document.querySelector('#item');
   color.innerHTML = COLORWAYS.map((c) => `<option${c === 'babyblue' ? ' selected' : ''}>${c}</option>`).join('');
   item.innerHTML = ITEMS.map((c) => `<option>${c}</option>`).join('');
-  for (const size of ['normal', 'tiny']) {
+  for (const size of ['default', 'tiny']) {
     const box = document.querySelector('#' + size);
     for (const name of animationNames(size).filter((n) => !n.startsWith('face-'))) {
       const f = document.createElement('figure');
-      f.innerHTML = `<marshmallow-cloud size="${size}" anim="${name}" scale="${size === 'tiny' ? 3 : 2}" item="pebble"></marshmallow-cloud><figcaption>${name}</figcaption>`;
+      f.innerHTML = `<pixel-cloud size="${size}" anim="${name}" scale="${size === 'tiny' ? 3 : 2}" item="pebble"></pixel-cloud><figcaption>${name}</figcaption>`;
       box.append(f);
     }
   }
-  const all = () => document.querySelectorAll('marshmallow-cloud');
+  const all = () => document.querySelectorAll('pixel-cloud');
   color.onchange = () => all().forEach((c) => c.setAttribute('color', color.value));
   item.onchange = () => all().forEach((c) => c.setAttribute('item', item.value));
 </script>

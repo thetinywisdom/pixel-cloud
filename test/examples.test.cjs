@@ -4,7 +4,7 @@ const OUT = process.env.OUT || require('os').tmpdir();
   const b = await chromium.launch();
   let p = await openPage(b, '/examples/index.html');
   await p.waitForTimeout(800);
-  console.log('gallery clouds', await p.locator('marshmallow-cloud').count());
+  console.log('gallery clouds', await p.locator('pixel-cloud').count());
   await p.selectOption('#color', 'peach');
   await p.waitForTimeout(300);
   await p.screenshot({ path: OUT + '/gallery.png', fullPage: false });

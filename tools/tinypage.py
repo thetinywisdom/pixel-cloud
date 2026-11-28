@@ -138,9 +138,9 @@ figcaption b {{ color: var(--fg); font-weight: 500; }}
 
 <main class="wrap">
   <header>
-    <span class="eyebrow">Marshmallow · tiny version · pure CSS</span>
+    <span class="eyebrow">Pixel cloud · tiny · pure CSS</span>
     <h1>Cloud Crew Tiny</h1>
-    <p class="lede">The town-sized cloud: 15 px tall standing and 16 px at most, next to people of about 5 × 15 px. Every animation of the normal cloud, drawn natively at this size. Mouth only, baby blue by default.</p>
+    <p class="lede">The town-sized cloud: 15 px tall standing and 16 px at most, next to people of about 5 × 15 px. Every animation of the default size, drawn natively at this size. Mouth only, baby blue by default.</p>
   </header>
 
   <div class="controls"><fieldset><legend>Color</legend>{SW}</fieldset>{ITEM_PICK}</div>

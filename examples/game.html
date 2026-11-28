@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marshmallow cloud: walk around</title>
+<title>Pixel cloud: walk around</title>
 <style>
   html, body { margin: 0; height: 100%; background: #9fcf7f; font: 14px system-ui, sans-serif; }
   canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<p>Arrows / WASD walk · Space pick up · K keep · E emote · T tiny / normal</p>
+<p>Arrows / WASD walk · Space pick up · K keep · E emote · T tiny / default size</p>
 <canvas id="c"></canvas>
 <script type="module">
   import { createCloud, drawItem, animationNames } from '../src/cloud.js';
@@ -29,7 +29,7 @@
     }
     if (k === 'k' && cloud.animation === 'show-item') cloud.play('keep-item', { then: 'carry-item' });
     if (k === 'e' && !cloud.busy) { const em = animationNames(cloud.size, 'emote'); cloud.play(em[Math.floor(Math.random() * em.length)], { once: true }); }
-    if (k === 't') cloud.setSize(cloud.size === 'tiny' ? 'normal' : 'tiny');
+    if (k === 't') cloud.setSize(cloud.size === 'tiny' ? 'default' : 'tiny');
     if (k.startsWith('arrow') || k === ' ') e.preventDefault();
   });
   addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));

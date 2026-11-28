@@ -1,7 +1,7 @@
 {
-  "name": "marshmallow-cloud",
+  "name": "pixel-cloud",
   "version": "1.0.0",
-  "description": "A pixel-art cloud character in two sizes (normal and tiny), with walking, gestures, emotes, expressions and picking things up. Draws on any canvas; no dependencies.",
+  "description": "A pixel-art cloud character in two sizes (default and tiny), with walking, gestures, emotes, expressions and picking things up. Draws on any canvas; no dependencies.",
   "type": "module",
   "main": "./src/cloud.js",
   "types": "./src/cloud.d.ts",

@@ -1,4 +1,4 @@
-// Marshmallow cloud: a pixel-art cloud character, in two sizes, for any canvas.
+// Pixel cloud: a pixel-art cloud character, in two sizes, for any canvas.
 //
 //   import { createCloud } from './src/cloud.js';
 //   const cloud = createCloud({ size: 'tiny', color: 'babyblue' });
@@ -10,18 +10,18 @@
 //
 // Exports: createCloud, drawItem, SIZES, COLORWAYS, DIRECTIONS, ITEMS, animationNames, directionFor, paletteFor
 
-import normal from './data/normal.js';
+import defaultSize from './data/default.js';
 import tiny from './data/tiny.js';
 import PALETTE from './data/palette.js';
 
-export const SIZES = { normal, tiny };
+export const SIZES = { default: defaultSize, tiny };
 export const COLORWAYS = Object.keys(PALETTE.colorways);
 export const DIRECTIONS = ['down', 'down-right', 'right', 'up-right', 'up', 'up-left', 'left', 'down-left'];
-export const ITEMS = Object.keys(normal.items);
+export const ITEMS = Object.keys(defaultSize.items);
 
 /** Every animation name for a size, optionally only one group:
  *  'basic', 'emote', 'expression', 'pickup', 'walk', 'face', 'turn'. */
-export function animationNames(size = 'normal', group) {
+export function animationNames(size = 'default', group) {
   const d = dataFor(size);
   return Object.keys(d.anims).filter((n) => !group || d.anims[n].group === group);
 }
@@ -35,7 +35,7 @@ export function directionFor(dx, dy, fallback = 'down') {
 
 function dataFor(size) {
   const d = SIZES[size];
-  if (!d) throw new Error(`marshmallow-cloud: unknown size "${size}" (use "normal" or "tiny")`);
+  if (!d) throw new Error(`pixel-cloud: unknown size "${size}" (use "default" or "tiny")`);
   return d;
 }
 
@@ -47,7 +47,7 @@ const mix = (a, b, pct) => a.map((v, i) => Math.round(v + (b[i] - v) * pct / 100
  *  { light, mid, shade, mouth, limbs } object of CSS hex colours. */
 export function paletteFor(color = 'babyblue') {
   const c = typeof color === 'string' ? PALETTE.colorways[color] : { ...PALETTE.colorways.babyblue, ...color };
-  if (!c) throw new Error(`marshmallow-cloud: unknown colorway "${color}" (${COLORWAYS.join(', ')})`);
+  if (!c) throw new Error(`pixel-cloud: unknown colorway "${color}" (${COLORWAYS.join(', ')})`);
   const body = [hex(c.light), hex(c.mid), hex(c.shade)], storm = hex(PALETTE.storm);
   const pal = { u: body[0], v: body[1], w: body[2], K: hex(c.mouth), L: hex(c.limbs), k: body[0] };   // u v w: body light, mid, shade
   PALETTE.darkSteps.forEach((pct, level) => body.forEach((rgb, t) => { pal['abcdefghi'[level * 3 + t]] = mix(rgb, storm, pct); }));
@@ -86,14 +86,14 @@ function itemCanvas(d, name, pal) {
   const key = `${d.size}|item|${name}`;
   if (!frameCache.has(key)) {
     const rows = d.items[name];
-    if (!rows) throw new Error(`marshmallow-cloud: unknown item "${name}" (${Object.keys(d.items).join(', ')})`);
+    if (!rows) throw new Error(`pixel-cloud: unknown item "${name}" (${Object.keys(d.items).join(', ')})`);
     frameCache.set(key, paint([...rows.join('')], rows[0].length, rows.length, pal));
   }
   return frameCache.get(key);
 }
 
 /** Draw a built-in item on its own (lying on the ground, in a shop...), bottom centre at (x, y). */
-export function drawItem(ctx, name, x, y, { size = 'normal', scale = 1 } = {}) {
+export function drawItem(ctx, name, x, y, { size = 'default', scale = 1 } = {}) {
   const d = dataFor(size), c = itemCanvas(d, name, paletteFor());
   const smooth = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false;
   ctx.drawImage(c, Math.round(x - Math.floor(c.width / 2) * scale), Math.round(y - c.height * scale), c.width * scale, c.height * scale);
@@ -102,13 +102,13 @@ export function drawItem(ctx, name, x, y, { size = 'normal', scale = 1 } = {}) {
 
 /**
  * Make a cloud. Options:
- *   size:  'normal' (60 x 38 frames, about 29 px tall) or 'tiny' (36 x 28 frames, 15 px tall, 16 at most)
+ *   size:  'default' (60 x 38 frames, about 29 px tall) or 'tiny' (36 x 28 frames, 15 px tall, 16 at most)
  *   color: a colorway name (COLORWAYS) or { light, mid, shade, mouth, limbs }
  *   item:  null, a built-in item name (ITEMS), or any image/canvas to carry in the pick-up animations
  *   anim:  the animation to start with (default 'idle')
  *   now:   a clock in milliseconds (default performance.now); pass your game's clock to keep it in step
  */
-export function createCloud({ size = 'normal', color = 'babyblue', item = null, anim = 'idle', now } = {}) {
+export function createCloud({ size = 'default', color = 'babyblue', item = null, anim = 'idle', now } = {}) {
   let d = dataFor(size), pal = paletteFor(color), palKey = JSON.stringify(color);
   const clock = now ?? (() => performance.now());
   let current = anim, start = clock(), once = false, then = null, facing = 'down', moving = false;
@@ -134,7 +134,7 @@ export function createCloud({ size = 'normal', color = 'babyblue', item = null, 
   }
   const standName = () => (facing === 'down' ? 'idle' : `face-${facing}`);
   function play(name, opts = {}) {
-    if (!d.anims[name]) throw new Error(`marshmallow-cloud: no animation "${name}" (see animationNames())`);
+    if (!d.anims[name]) throw new Error(`pixel-cloud: no animation "${name}" (see animationNames())`);
     const sameLoop = name === current && !once && !opts.once && !opts.restart;
     current = name; once = opts.once ?? d.anims[name].once; then = opts.then ?? null;
     if (!sameLoop) start = clock();
