@@ -33,15 +33,18 @@ import { createCloud } from 'marshmallow-cloud';
 import 'marshmallow-cloud/element';          // for the <marshmallow-cloud> tag
 ```
 
-In a plain HTML page, straight from a CDN (works while the repository is public; pin a version tag so the
-page never changes under you):
+In a plain HTML page, straight from a CDN (works while the repository is public):
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/gh/thetinywisdom/pixel-cloud@v1.0.0/src/element.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/thetinywisdom/pixel-cloud@main/src/element.js"></script>
 <script type="module">
-  import { createCloud } from 'https://cdn.jsdelivr.net/gh/thetinywisdom/pixel-cloud@v1.0.0/src/cloud.js';
+  import { createCloud } from 'https://cdn.jsdelivr.net/gh/thetinywisdom/pixel-cloud@main/src/cloud.js';
 </script>
 ```
+
+`@main` follows the latest version (the CDN refreshes it within about 12 hours). To pin a page to one
+version, make a release on GitHub (for example tag `v1.0.0`) and use `@v1.0.0` instead; with npm, use
+`npm install github:thetinywisdom/pixel-cloud#v1.0.0`.
 
 Or copy the folder into your project and import `src/cloud.js` by path. Pages must be served over
 http(s), not opened as `file://`, because browsers only load ES modules over http.
