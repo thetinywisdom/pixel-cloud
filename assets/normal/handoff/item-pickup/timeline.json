@@ -1,0 +1,335 @@
+{
+  "animation": "item-pickup",
+  "cellSize": [
+    51,
+    34
+  ],
+  "frameCount": 24,
+  "totalMs": 8140,
+  "anchor": {
+    "x": 24.5,
+    "y": 31,
+    "meaning": "point between the feet, on the ground line; same in every cell"
+  },
+  "itemAnchor": "Where to draw the item in each frame: x is its horizontal center, y the row just below its bottom edge, in cell pixels. layer = front or behind the cloud. null = hidden.",
+  "clips": {
+    "pickup": [
+      1,
+      14
+    ],
+    "show (loop)": [
+      15,
+      17
+    ],
+    "keep": [
+      18,
+      20
+    ],
+    "carry (loop)": [
+      21,
+      24
+    ]
+  },
+  "frames": [
+    {
+      "index": 1,
+      "name": "stand_front",
+      "file": "frames/01_stand_front.png",
+      "sheetX": 0,
+      "durationMs": 300,
+      "clip": "pickup",
+      "itemAnchor": {
+        "x": 25,
+        "y": 32,
+        "layer": "behind"
+      }
+    },
+    {
+      "index": 2,
+      "name": "turn_45",
+      "file": "frames/02_turn_45.png",
+      "sheetX": 51,
+      "durationMs": 65,
+      "clip": "pickup",
+      "itemAnchor": {
+        "x": 25,
+        "y": 32,
+        "layer": "behind"
+      }
+    },
+    {
+      "index": 3,
+      "name": "turn_90",
+      "file": "frames/03_turn_90.png",
+      "sheetX": 102,
+      "durationMs": 65,
+      "clip": "pickup",
+      "itemAnchor": {
+        "x": 25,
+        "y": 32,
+        "layer": "behind"
+      }
+    },
+    {
+      "index": 4,
+      "name": "turn_135",
+      "file": "frames/04_turn_135.png",
+      "sheetX": 153,
+      "durationMs": 65,
+      "clip": "pickup",
+      "itemAnchor": {
+        "x": 25,
+        "y": 32,
+        "layer": "behind"
+      }
+    },
+    {
+      "index": 5,
+      "name": "back",
+      "file": "frames/05_back.png",
+      "sheetX": 204,
+      "durationMs": 200,
+      "clip": "pickup",
+      "itemAnchor": {
+        "x": 25,
+        "y": 32,
+        "layer": "behind"
+      }
+    },
+    {
+      "index": 6,
+      "name": "look_down",
+      "file": "frames/06_look_down.png",
+      "sheetX": 255,
+      "durationMs": 250,
+      "clip": "pickup",
+      "itemAnchor": {
+        "x": 25,
+        "y": 32,
+        "layer": "behind"
+      }
+    },
+    {
+      "index": 7,
+      "name": "squat",
+      "file": "frames/07_squat.png",
+      "sheetX": 306,
+      "durationMs": 195,
+      "clip": "pickup",
+      "itemAnchor": {
+        "x": 25,
+        "y": 32,
+        "layer": "behind"
+      }
+    },
+    {
+      "index": 8,
+      "name": "reach",
+      "file": "frames/08_reach.png",
+      "sheetX": 357,
+      "durationMs": 300,
+      "clip": "pickup",
+      "itemAnchor": {
+        "x": 25,
+        "y": 32,
+        "layer": "behind"
+      }
+    },
+    {
+      "index": 9,
+      "name": "grab",
+      "file": "frames/09_grab.png",
+      "sheetX": 408,
+      "durationMs": 450,
+      "clip": "pickup",
+      "itemAnchor": null
+    },
+    {
+      "index": 10,
+      "name": "rise",
+      "file": "frames/10_rise.png",
+      "sheetX": 459,
+      "durationMs": 360,
+      "clip": "pickup",
+      "itemAnchor": null
+    },
+    {
+      "index": 11,
+      "name": "hold_back",
+      "file": "frames/11_hold_back.png",
+      "sheetX": 510,
+      "durationMs": 445,
+      "clip": "pickup",
+      "itemAnchor": null
+    },
+    {
+      "index": 12,
+      "name": "turn_on_225",
+      "file": "frames/12_turn_on_225.png",
+      "sheetX": 561,
+      "durationMs": 65,
+      "clip": "pickup",
+      "itemAnchor": {
+        "x": 13.5,
+        "y": 16,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 13,
+      "name": "turn_on_270",
+      "file": "frames/13_turn_on_270.png",
+      "sheetX": 612,
+      "durationMs": 65,
+      "clip": "pickup",
+      "itemAnchor": {
+        "x": 16.5,
+        "y": 16,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 14,
+      "name": "turn_on_315",
+      "file": "frames/14_turn_on_315.png",
+      "sheetX": 663,
+      "durationMs": 65,
+      "clip": "pickup",
+      "itemAnchor": {
+        "x": 24.5,
+        "y": 16,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 15,
+      "name": "show_1",
+      "file": "frames/15_show_1.png",
+      "sheetX": 714,
+      "durationMs": 600,
+      "clip": "show (loop)",
+      "itemAnchor": {
+        "x": 47.5,
+        "y": 17,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 16,
+      "name": "show_2",
+      "file": "frames/16_show_2.png",
+      "sheetX": 765,
+      "durationMs": 600,
+      "clip": "show (loop)",
+      "itemAnchor": {
+        "x": 46.5,
+        "y": 16,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 17,
+      "name": "show_3",
+      "file": "frames/17_show_3.png",
+      "sheetX": 816,
+      "durationMs": 600,
+      "clip": "show (loop)",
+      "itemAnchor": {
+        "x": 47.5,
+        "y": 17,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 18,
+      "name": "lift_halfway",
+      "file": "frames/18_lift_halfway.png",
+      "sheetX": 867,
+      "durationMs": 250,
+      "clip": "keep",
+      "itemAnchor": {
+        "x": 46.5,
+        "y": 9,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 19,
+      "name": "place_on_head",
+      "file": "frames/19_place_on_head.png",
+      "sheetX": 918,
+      "durationMs": 490,
+      "clip": "keep",
+      "itemAnchor": {
+        "x": 25,
+        "y": 6,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 20,
+      "name": "settle",
+      "file": "frames/20_settle.png",
+      "sheetX": 969,
+      "durationMs": 310,
+      "clip": "keep",
+      "itemAnchor": {
+        "x": 25,
+        "y": 6,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 21,
+      "name": "carry_1",
+      "file": "frames/21_carry_1.png",
+      "sheetX": 1020,
+      "durationMs": 600,
+      "clip": "carry (loop)",
+      "itemAnchor": {
+        "x": 25,
+        "y": 6,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 22,
+      "name": "carry_2",
+      "file": "frames/22_carry_2.png",
+      "sheetX": 1071,
+      "durationMs": 600,
+      "clip": "carry (loop)",
+      "itemAnchor": {
+        "x": 25,
+        "y": 5,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 23,
+      "name": "carry_3",
+      "file": "frames/23_carry_3.png",
+      "sheetX": 1122,
+      "durationMs": 600,
+      "clip": "carry (loop)",
+      "itemAnchor": {
+        "x": 25,
+        "y": 6,
+        "layer": "front"
+      }
+    },
+    {
+      "index": 24,
+      "name": "carry_4",
+      "file": "frames/24_carry_4.png",
+      "sheetX": 1173,
+      "durationMs": 600,
+      "clip": "carry (loop)",
+      "itemAnchor": {
+        "x": 25,
+        "y": 9,
+        "layer": "front"
+      }
+    }
+  ]
+}

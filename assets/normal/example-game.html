@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud walk demo</title>
+<link rel="stylesheet" href="cloud.css">
+<style>
+  html, body { height: 100%; margin: 0; background: #fff; font: 14px system-ui, sans-serif; }
+  #world { position: relative; height: 100%; overflow: hidden; }
+  #hero { position: absolute; --cloud-px: 3px; transform: translate(-50%, -100%); }
+  p { position: absolute; left: 12px; top: 8px; color: #667; margin: 0; }
+</style></head><body>
+<div id="world"><p>Arrow keys or WASD to walk</p><div id="hero" class="cloud cloud--face-down"></div></div>
+<script>
+// Picks the walk/face class from the input direction; the CSS does all the drawing.
+const hero = document.getElementById('hero'), world = document.getElementById('world');
+const keys = new Set(); let x = innerWidth / 2, y = innerHeight / 2, facing = 'down';
+const NAMES = { '0,1': 'down', '1,1': 'down-right', '1,0': 'right', '1,-1': 'up-right',
+                '0,-1': 'up', '-1,-1': 'up-left', '-1,0': 'left', '-1,1': 'down-left' };
+addEventListener('keydown', e => { keys.add(e.key.toLowerCase()); if (e.key.startsWith('Arrow')) e.preventDefault(); });
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+let last = performance.now();
+function tick(now) {
+  const dt = (now - last) / 1000; last = now;
+  const dx = (keys.has('arrowright') || keys.has('d')) - (keys.has('arrowleft') || keys.has('a'));
+  const dy = (keys.has('arrowdown') || keys.has('s')) - (keys.has('arrowup') || keys.has('w'));
+  const moving = dx || dy;
+  if (moving) {
+    facing = NAMES[dx + ',' + dy];
+    const speed = 110 / Math.hypot(dx, dy);
+    x = Math.max(0, Math.min(world.clientWidth, x + dx * speed * dt));
+    y = Math.max(120, Math.min(world.clientHeight, y + dy * speed * dt));
+  }
+  const cls = 'cloud cloud--' + (moving ? 'walk-' : 'face-') + facing;
+  if (hero.className !== cls) hero.className = cls;
+  hero.style.left = Math.round(x) + 'px'; hero.style.top = Math.round(y) + 'px';
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script></body></html>

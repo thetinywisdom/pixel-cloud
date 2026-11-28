@@ -1,0 +1,590 @@
+{
+  "scale": 8,
+  "width": 288,
+  "height": 224,
+  "note": "Feet sit on the bottom edge, body centered. Files loop forever; 'playOnce' marks the ones meant to run a single time before going back to idle.",
+  "animations": {
+    "idle": {
+      "frames": 4,
+      "durationsMs": [
+        600,
+        600,
+        600,
+        600
+      ],
+      "totalMs": 2400,
+      "playOnce": false
+    },
+    "walk": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false
+    },
+    "jump": {
+      "frames": 7,
+      "durationsMs": [
+        224,
+        224,
+        224,
+        256,
+        224,
+        192,
+        256
+      ],
+      "totalMs": 1600,
+      "playOnce": true
+    },
+    "wave": {
+      "frames": 4,
+      "durationsMs": [
+        300,
+        300,
+        300,
+        300
+      ],
+      "totalMs": 1200,
+      "playOnce": false
+    },
+    "cheer": {
+      "frames": 4,
+      "durationsMs": [
+        225,
+        225,
+        225,
+        225
+      ],
+      "totalMs": 900,
+      "playOnce": false
+    },
+    "thumb": {
+      "frames": 6,
+      "durationsMs": [
+        450,
+        450,
+        450,
+        450,
+        600,
+        600
+      ],
+      "totalMs": 3000,
+      "playOnce": true
+    },
+    "peace": {
+      "frames": 6,
+      "durationsMs": [
+        450,
+        450,
+        450,
+        450,
+        600,
+        600
+      ],
+      "totalMs": 3000,
+      "playOnce": true
+    },
+    "point": {
+      "frames": 6,
+      "durationsMs": [
+        360,
+        480,
+        480,
+        480,
+        360,
+        240
+      ],
+      "totalMs": 2400,
+      "playOnce": true
+    },
+    "shrug": {
+      "frames": 5,
+      "durationsMs": [
+        480,
+        240,
+        960,
+        360,
+        360
+      ],
+      "totalMs": 2400,
+      "playOnce": true
+    },
+    "sit": {
+      "frames": 7,
+      "durationsMs": [
+        384,
+        384,
+        864,
+        864,
+        864,
+        864,
+        576
+      ],
+      "totalMs": 4800,
+      "playOnce": true
+    },
+    "love": {
+      "frames": 4,
+      "durationsMs": [
+        600,
+        600,
+        600,
+        600
+      ],
+      "totalMs": 2400,
+      "playOnce": false
+    },
+    "laugh": {
+      "frames": 4,
+      "durationsMs": [
+        175,
+        175,
+        175,
+        175
+      ],
+      "totalMs": 700,
+      "playOnce": false
+    },
+    "dance": {
+      "frames": 4,
+      "durationsMs": [
+        400,
+        400,
+        400,
+        400
+      ],
+      "totalMs": 1600,
+      "playOnce": false
+    },
+    "sleep": {
+      "frames": 4,
+      "durationsMs": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "totalMs": 4000,
+      "playOnce": false
+    },
+    "surprise": {
+      "frames": 7,
+      "durationsMs": [
+        180,
+        180,
+        252,
+        288,
+        288,
+        288,
+        324
+      ],
+      "totalMs": 1800,
+      "playOnce": true
+    },
+    "spin": {
+      "frames": 8,
+      "durationsMs": [
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125,
+        125
+      ],
+      "totalMs": 1000,
+      "playOnce": true
+    },
+    "excited": {
+      "frames": 4,
+      "durationsMs": [
+        175,
+        175,
+        175,
+        175
+      ],
+      "totalMs": 700,
+      "playOnce": false
+    },
+    "sad": {
+      "frames": 8,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 1600,
+      "playOnce": false
+    },
+    "angry": {
+      "frames": 8,
+      "durationsMs": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "totalMs": 1200,
+      "playOnce": false
+    },
+    "confused": {
+      "frames": 7,
+      "durationsMs": [
+        560,
+        560,
+        560,
+        560,
+        560,
+        560,
+        640
+      ],
+      "totalMs": 4000,
+      "playOnce": false
+    },
+    "pickup": {
+      "frames": 15,
+      "durationsMs": [
+        300,
+        65,
+        65,
+        65,
+        200,
+        250,
+        195,
+        300,
+        450,
+        360,
+        445,
+        65,
+        65,
+        65,
+        400
+      ],
+      "totalMs": 3290,
+      "playOnce": true,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        null,
+        null,
+        null,
+        {
+          "x": 92.0,
+          "y": 136,
+          "layer": "front"
+        },
+        {
+          "x": 108.0,
+          "y": 136,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 136,
+          "layer": "front"
+        },
+        {
+          "x": 244.0,
+          "y": 144,
+          "layer": "front"
+        }
+      ]
+    },
+    "show-item": {
+      "frames": 2,
+      "durationsMs": [
+        600,
+        600
+      ],
+      "totalMs": 1200,
+      "playOnce": false,
+      "itemAnchors": [
+        {
+          "x": 244.0,
+          "y": 144,
+          "layer": "front"
+        },
+        {
+          "x": 244.0,
+          "y": 144,
+          "layer": "front"
+        }
+      ]
+    },
+    "keep-item": {
+      "frames": 4,
+      "durationsMs": [
+        150,
+        250,
+        490,
+        310
+      ],
+      "totalMs": 1200,
+      "playOnce": true,
+      "itemAnchors": [
+        {
+          "x": 244.0,
+          "y": 144,
+          "layer": "front"
+        },
+        {
+          "x": 244.0,
+          "y": 104,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        }
+      ]
+    },
+    "carry-item": {
+      "frames": 4,
+      "durationsMs": [
+        600,
+        600,
+        600,
+        600
+      ],
+      "totalMs": 2400,
+      "playOnce": false,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 120,
+          "layer": "front"
+        }
+      ]
+    },
+    "pickup-pebble": {
+      "frames": 15,
+      "durationsMs": [
+        300,
+        65,
+        65,
+        65,
+        200,
+        250,
+        195,
+        300,
+        450,
+        360,
+        445,
+        65,
+        65,
+        65,
+        400
+      ],
+      "totalMs": 3290,
+      "playOnce": true
+    },
+    "show-item-pebble": {
+      "frames": 2,
+      "durationsMs": [
+        600,
+        600
+      ],
+      "totalMs": 1200,
+      "playOnce": false
+    },
+    "keep-item-pebble": {
+      "frames": 4,
+      "durationsMs": [
+        150,
+        250,
+        490,
+        310
+      ],
+      "totalMs": 1200,
+      "playOnce": true
+    },
+    "carry-item-pebble": {
+      "frames": 4,
+      "durationsMs": [
+        600,
+        600,
+        600,
+        600
+      ],
+      "totalMs": 2400,
+      "playOnce": false
+    },
+    "walk-down": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false
+    },
+    "walk-down-right": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false
+    },
+    "walk-right": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false
+    },
+    "walk-up-right": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false
+    },
+    "walk-up": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false
+    },
+    "walk-up-left": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false
+    },
+    "walk-left": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false
+    },
+    "walk-down-left": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false
+    },
+    "turn": {
+      "frames": 8,
+      "durationsMs": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "totalMs": 2400,
+      "playOnce": true
+    }
+  },
+  "itemAnchors": "Pick-up clips carry itemAnchors, one per frame, in pixels of these files: draw your item with its bottom-center at (x, y), in front of or behind the cloud as 'layer' says; null = hidden. Frame N starts after the sum of the durations before it. For pixel-art items, snap the item's left edge down to a multiple of 8 px (one sprite pixel) so it sits on the cloud's pixel grid."
+}

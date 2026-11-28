@@ -1,0 +1,624 @@
+{
+  "frameWidth": 60,
+  "frameHeight": 38,
+  "note": "Sizes are for the 1x sheets. 4x sheets multiply by 4. Scale with nearest-neighbor filtering to keep pixels crisp.",
+  "sheets": {
+    "walk-8dir": {
+      "file": "walk-8dir.png",
+      "rows": [
+        {
+          "name": "walk-down",
+          "row": 0,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "name": "walk-down-right",
+          "row": 1,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "name": "walk-right",
+          "row": 2,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "name": "walk-up-right",
+          "row": 3,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "name": "walk-up",
+          "row": 4,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "name": "walk-up-left",
+          "row": 5,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "name": "walk-left",
+          "row": 6,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "name": "walk-down-left",
+          "row": 7,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ]
+        }
+      ]
+    },
+    "face-8dir": {
+      "file": "face-8dir.png",
+      "rows": [
+        {
+          "name": "turn",
+          "row": 0,
+          "frames": 8,
+          "durationsMs": [
+            300,
+            300,
+            300,
+            300,
+            300,
+            300,
+            300,
+            300
+          ]
+        }
+      ]
+    },
+    "actions": {
+      "file": "actions.png",
+      "rows": [
+        {
+          "name": "idle",
+          "row": 0,
+          "frames": 4,
+          "durationsMs": [
+            600,
+            600,
+            600,
+            600
+          ]
+        },
+        {
+          "name": "walk",
+          "row": 1,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "name": "jump",
+          "row": 2,
+          "frames": 7,
+          "durationsMs": [
+            224,
+            224,
+            224,
+            256,
+            224,
+            192,
+            256
+          ]
+        },
+        {
+          "name": "wave",
+          "row": 3,
+          "frames": 4,
+          "durationsMs": [
+            300,
+            300,
+            300,
+            300
+          ]
+        },
+        {
+          "name": "cheer",
+          "row": 4,
+          "frames": 4,
+          "durationsMs": [
+            225,
+            225,
+            225,
+            225
+          ]
+        },
+        {
+          "name": "thumb",
+          "row": 5,
+          "frames": 6,
+          "durationsMs": [
+            450,
+            450,
+            450,
+            450,
+            600,
+            600
+          ]
+        },
+        {
+          "name": "peace",
+          "row": 6,
+          "frames": 6,
+          "durationsMs": [
+            450,
+            450,
+            450,
+            450,
+            600,
+            600
+          ]
+        },
+        {
+          "name": "point",
+          "row": 7,
+          "frames": 6,
+          "durationsMs": [
+            360,
+            480,
+            480,
+            480,
+            360,
+            240
+          ]
+        },
+        {
+          "name": "shrug",
+          "row": 8,
+          "frames": 5,
+          "durationsMs": [
+            480,
+            240,
+            960,
+            360,
+            360
+          ]
+        }
+      ]
+    },
+    "emotes": {
+      "file": "emotes.png",
+      "rows": [
+        {
+          "name": "sit",
+          "row": 0,
+          "frames": 7,
+          "durationsMs": [
+            384,
+            384,
+            864,
+            864,
+            864,
+            864,
+            576
+          ]
+        },
+        {
+          "name": "love",
+          "row": 1,
+          "frames": 4,
+          "durationsMs": [
+            600,
+            600,
+            600,
+            600
+          ]
+        },
+        {
+          "name": "laugh",
+          "row": 2,
+          "frames": 4,
+          "durationsMs": [
+            175,
+            175,
+            175,
+            175
+          ]
+        },
+        {
+          "name": "dance",
+          "row": 3,
+          "frames": 4,
+          "durationsMs": [
+            400,
+            400,
+            400,
+            400
+          ]
+        },
+        {
+          "name": "sleep",
+          "row": 4,
+          "frames": 4,
+          "durationsMs": [
+            1000,
+            1000,
+            1000,
+            1000
+          ]
+        },
+        {
+          "name": "surprise",
+          "row": 5,
+          "frames": 7,
+          "durationsMs": [
+            180,
+            180,
+            252,
+            288,
+            288,
+            288,
+            324
+          ]
+        },
+        {
+          "name": "spin",
+          "row": 6,
+          "frames": 8,
+          "durationsMs": [
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125,
+            125
+          ]
+        }
+      ]
+    },
+    "expressions": {
+      "file": "expressions.png",
+      "rows": [
+        {
+          "name": "excited",
+          "row": 0,
+          "frames": 4,
+          "durationsMs": [
+            175,
+            175,
+            175,
+            175
+          ]
+        },
+        {
+          "name": "sad",
+          "row": 1,
+          "frames": 8,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "name": "angry",
+          "row": 2,
+          "frames": 8,
+          "durationsMs": [
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150,
+            150
+          ]
+        },
+        {
+          "name": "confused",
+          "row": 3,
+          "frames": 7,
+          "durationsMs": [
+            560,
+            560,
+            560,
+            560,
+            560,
+            560,
+            640
+          ]
+        }
+      ]
+    },
+    "pickup": {
+      "file": "pickup.png",
+      "rows": [
+        {
+          "name": "pickup",
+          "row": 0,
+          "frames": 15,
+          "durationsMs": [
+            300,
+            65,
+            65,
+            65,
+            200,
+            250,
+            195,
+            300,
+            450,
+            360,
+            445,
+            65,
+            65,
+            65,
+            400
+          ],
+          "itemAnchors": [
+            {
+              "x": 30,
+              "y": 38,
+              "layer": "behind"
+            },
+            {
+              "x": 30,
+              "y": 38,
+              "layer": "behind"
+            },
+            {
+              "x": 30,
+              "y": 38,
+              "layer": "behind"
+            },
+            {
+              "x": 30,
+              "y": 38,
+              "layer": "behind"
+            },
+            {
+              "x": 30,
+              "y": 38,
+              "layer": "behind"
+            },
+            {
+              "x": 30,
+              "y": 38,
+              "layer": "behind"
+            },
+            {
+              "x": 30,
+              "y": 38,
+              "layer": "behind"
+            },
+            {
+              "x": 30,
+              "y": 38,
+              "layer": "behind"
+            },
+            null,
+            null,
+            null,
+            {
+              "x": 18.5,
+              "y": 22,
+              "layer": "front"
+            },
+            {
+              "x": 21.5,
+              "y": 22,
+              "layer": "front"
+            },
+            {
+              "x": 29.5,
+              "y": 22,
+              "layer": "front"
+            },
+            {
+              "x": 52.5,
+              "y": 23,
+              "layer": "front"
+            }
+          ]
+        },
+        {
+          "name": "show-item",
+          "row": 1,
+          "frames": 2,
+          "durationsMs": [
+            600,
+            600
+          ],
+          "itemAnchors": [
+            {
+              "x": 52.5,
+              "y": 23,
+              "layer": "front"
+            },
+            {
+              "x": 51.5,
+              "y": 22,
+              "layer": "front"
+            }
+          ]
+        },
+        {
+          "name": "keep-item",
+          "row": 2,
+          "frames": 4,
+          "durationsMs": [
+            150,
+            250,
+            490,
+            310
+          ],
+          "itemAnchors": [
+            {
+              "x": 52.5,
+              "y": 23,
+              "layer": "front"
+            },
+            {
+              "x": 51.5,
+              "y": 15,
+              "layer": "front"
+            },
+            {
+              "x": 30,
+              "y": 12,
+              "layer": "front"
+            },
+            {
+              "x": 30,
+              "y": 12,
+              "layer": "front"
+            }
+          ]
+        },
+        {
+          "name": "carry-item",
+          "row": 3,
+          "frames": 4,
+          "durationsMs": [
+            600,
+            600,
+            600,
+            600
+          ],
+          "itemAnchors": [
+            {
+              "x": 30,
+              "y": 12,
+              "layer": "front"
+            },
+            {
+              "x": 30,
+              "y": 11,
+              "layer": "front"
+            },
+            {
+              "x": 30,
+              "y": 12,
+              "layer": "front"
+            },
+            {
+              "x": 30,
+              "y": 15,
+              "layer": "front"
+            }
+          ]
+        }
+      ]
+    },
+    "pickup-pebble": {
+      "file": "pickup-pebble.png",
+      "rows": [
+        {
+          "name": "pickup-pebble",
+          "row": 0,
+          "frames": 15,
+          "durationsMs": [
+            300,
+            65,
+            65,
+            65,
+            200,
+            250,
+            195,
+            300,
+            450,
+            360,
+            445,
+            65,
+            65,
+            65,
+            400
+          ]
+        },
+        {
+          "name": "show-item-pebble",
+          "row": 1,
+          "frames": 2,
+          "durationsMs": [
+            600,
+            600
+          ]
+        },
+        {
+          "name": "keep-item-pebble",
+          "row": 2,
+          "frames": 4,
+          "durationsMs": [
+            150,
+            250,
+            490,
+            310
+          ]
+        },
+        {
+          "name": "carry-item-pebble",
+          "row": 3,
+          "frames": 4,
+          "durationsMs": [
+            600,
+            600,
+            600,
+            600
+          ]
+        }
+      ]
+    }
+  },
+  "itemAnchors": "For the pick-up clips, itemAnchors has one entry per frame: x is the item's horizontal center and y the row just below its bottom edge, both in 1x frame pixels from the top left. layer says whether to draw the item in front of or behind the cloud. null means hidden."
+}

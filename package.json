@@ -1,0 +1,20 @@
+{
+  "name": "marshmallow-cloud",
+  "version": "1.0.0",
+  "description": "A pixel-art cloud character in two sizes (normal and tiny), with walking, gestures, emotes, expressions and picking things up. Draws on any canvas; no dependencies.",
+  "type": "module",
+  "main": "./src/cloud.js",
+  "types": "./src/cloud.d.ts",
+  "exports": {
+    ".": { "types": "./src/cloud.d.ts", "default": "./src/cloud.js" },
+    "./element": "./src/element.js",
+    "./assets/*": "./assets/*"
+  },
+  "files": ["src", "assets", "examples", "README.md"],
+  "sideEffects": ["./src/element.js"],
+  "scripts": {
+    "test": "node test/frames.test.cjs && node test/behaviour.test.cjs && node test/examples.test.cjs",
+    "build": "python3 tools/build_all.py"
+  },
+  "keywords": ["pixel-art", "sprite", "character", "canvas", "game", "mascot"]
+}

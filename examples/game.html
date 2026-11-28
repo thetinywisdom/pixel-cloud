@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marshmallow cloud: walk around</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #9fcf7f; font: 14px system-ui, sans-serif; }
+  canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  p { position: fixed; left: 10px; top: 6px; margin: 0; color: #24412a; }
+</style>
+</head>
+<body>
+<p>Arrows / WASD walk · Space pick up · K keep · E emote · T tiny / normal</p>
+<canvas id="c"></canvas>
+<script type="module">
+  import { createCloud, drawItem, animationNames } from '../src/cloud.js';
+  const canvas = document.querySelector('#c'), g = canvas.getContext('2d');
+  const PX = 4;                                   // one sprite pixel = 4 screen pixels
+  const cloud = createCloud({ size: 'tiny', item: 'pebble' });
+  let x = 60, y = 60, held = null;
+  const items = [{ name: 'pebble', x: 90, y: 70 }, { name: 'apple', x: 40, y: 95 }, { name: 'flower', x: 130, y: 45 }];
+  const keys = new Set();
+  addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase(); keys.add(k);
+    if (k === ' ' && !cloud.busy) {                // pick up whatever lies at the feet
+      const near = items.find((it) => Math.hypot(it.x - x, it.y - y) < 8);
+      if (near) { held = near; items.splice(items.indexOf(near), 1); cloud.setItem(near.name); x = near.x; y = near.y; cloud.play('pickup', { then: 'show-item' }); }
+    }
+    if (k === 'k' && cloud.animation === 'show-item') cloud.play('keep-item', { then: 'carry-item' });
+    if (k === 'e' && !cloud.busy) { const em = animationNames(cloud.size, 'emote'); cloud.play(em[Math.floor(Math.random() * em.length)], { once: true }); }
+    if (k === 't') cloud.setSize(cloud.size === 'tiny' ? 'normal' : 'tiny');
+    if (k.startsWith('arrow') || k === ' ') e.preventDefault();
+  });
+  addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    canvas.width = Math.ceil(innerWidth / PX); canvas.height = Math.ceil(innerHeight / PX);
+    const dx = (keys.has('arrowright') || keys.has('d')) - (keys.has('arrowleft') || keys.has('a'));
+    const dy = (keys.has('arrowdown') || keys.has('s')) - (keys.has('arrowup') || keys.has('w'));
+    const carrying = cloud.animation === 'carry-item' || cloud.animation === 'show-item';
+    if (!cloud.busy && (dx || dy)) {
+      if (carrying) { items.push({ name: held.name, x: x + 10, y }); held = null; }   // no carrying walk yet: put it down
+      const v = 30 / Math.hypot(dx, dy); x += dx * v * dt; y += dy * v * 0.75 * dt;
+    }
+    if (!carrying || dx || dy) cloud.move(dx, dy);
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    const sprites = [...items.map((it) => ({ y: it.y, draw: () => drawItem(g, it.name, it.x, it.y, { size: cloud.size }) })),
+                     { y, draw: () => cloud.draw(g, x, y) }];
+    sprites.sort((a, b) => a.y - b.y).forEach((s) => s.draw());          // depth: lower on screen = in front
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
