@@ -429,6 +429,118 @@
         }
       ]
     },
+    "take-item": {
+      "frames": 4,
+      "durationsMs": [
+        250,
+        450,
+        250,
+        350
+      ],
+      "totalMs": 1300,
+      "playOnce": true,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 244.0,
+          "y": 104,
+          "layer": "front"
+        },
+        {
+          "x": 244.0,
+          "y": 144,
+          "layer": "front"
+        }
+      ]
+    },
+    "put-down": {
+      "frames": 13,
+      "durationsMs": [
+        300,
+        65,
+        65,
+        65,
+        300,
+        300,
+        450,
+        250,
+        300,
+        65,
+        65,
+        65,
+        400
+      ],
+      "totalMs": 2690,
+      "playOnce": true,
+      "itemAnchors": [
+        {
+          "x": 244.0,
+          "y": 144,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 136,
+          "layer": "front"
+        },
+        {
+          "x": 108.0,
+          "y": 136,
+          "layer": "front"
+        },
+        {
+          "x": 92.0,
+          "y": 136,
+          "layer": "front"
+        },
+        null,
+        null,
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        },
+        {
+          "x": 148.0,
+          "y": 224,
+          "layer": "behind"
+        }
+      ]
+    },
     "pickup-pebble": {
       "frames": 15,
       "durationsMs": [
@@ -481,6 +593,37 @@
       ],
       "totalMs": 2400,
       "playOnce": false
+    },
+    "take-item-pebble": {
+      "frames": 4,
+      "durationsMs": [
+        250,
+        450,
+        250,
+        350
+      ],
+      "totalMs": 1300,
+      "playOnce": true
+    },
+    "put-down-pebble": {
+      "frames": 13,
+      "durationsMs": [
+        300,
+        65,
+        65,
+        65,
+        300,
+        300,
+        450,
+        250,
+        300,
+        65,
+        65,
+        65,
+        400
+      ],
+      "totalMs": 2690,
+      "playOnce": true
     },
     "walk-down": {
       "frames": 4,
@@ -584,6 +727,327 @@
       ],
       "totalMs": 2400,
       "playOnce": true
+    },
+    "carry-walk-down": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        }
+      ]
+    },
+    "carry-walk-down-right": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        }
+      ]
+    },
+    "carry-walk-right": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        }
+      ]
+    },
+    "carry-walk-up-right": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        }
+      ]
+    },
+    "carry-walk-up": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        }
+      ]
+    },
+    "carry-walk-up-left": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        }
+      ]
+    },
+    "carry-walk-left": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        }
+      ]
+    },
+    "carry-walk-down-left": {
+      "frames": 4,
+      "durationsMs": [
+        200,
+        200,
+        200,
+        200
+      ],
+      "totalMs": 800,
+      "playOnce": false,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 104,
+          "layer": "front"
+        }
+      ]
+    },
+    "carry-turn": {
+      "frames": 8,
+      "durationsMs": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "totalMs": 2400,
+      "playOnce": false,
+      "itemAnchors": [
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        },
+        {
+          "x": 148.0,
+          "y": 112,
+          "layer": "front"
+        }
+      ]
     }
   },
   "itemAnchors": "Pick-up clips carry itemAnchors, one per frame, in pixels of these files: draw your item with its bottom-center at (x, y), in front of or behind the cloud as 'layer' says; null = hidden. Frame N starts after the sum of the durations before it. For pixel-art items, snap the item's left edge down to a multiple of 8 px (one sprite pixel) so it sits on the cloud's pixel grid."

@@ -81,7 +81,7 @@ FRONT_Z = 8.6 * K
 # ── mittens and gestures, drawn for the right hand (outward = right) ──
 OPEN  = [".L.", "L2L", ".L."]
 FIST  = ["LLL", "LLL"]
-THUMB = ["L..", "L..", "LLL", "LLL"]
+THUMB = ["L..", "L..", "LLL", "L2L", ".L."]      # thumb up over a round fist that narrows to the wrist
 PEACE = ["L.L", "L.L", ".L.", "L2L", ".L."]
 POINT = [".L...", "L2LLL", ".L..."]
 GESTURES = [("Open", OPEN), ("Fist", FIST), ("Thumbs up", THUMB), ("Peace", PEACE), ("Point", POINT)]
@@ -92,7 +92,7 @@ POSES = {
     "up":    ((1, -3), OPEN, (0, -6)),
     "up2":   ((2, -3), OPEN, (2, -6)),
     "cheer": ((1, -3), FIST, (0, -5)),
-    "thumb": ((1, -1), THUMB, (1, -5)),
+    "thumb": ((1, -1), THUMB, (1, -6)),
     "peace": ((1, -1), PEACE, (1, -6)),
     "point": ((2, 0), POINT, (2, -1)),
     "shrug": ((2, -1), OPEN, (2, -4)),
@@ -114,7 +114,8 @@ FX = {
     "ha_l": ["L.", ".L"], "ha_r": [".L", "L."],
     "bolt": [".Y", "YY", "Y.", "YY", ".Y"],
 }
-PROPS = {"pebble": [".PP", "PPp"], "star": [".Y.", "YyY", ".Y."], "apple": [".G", "RR", "RR"],
+# The pebble has a darker rim, so it shows on light ground.
+PROPS = {"pebble": [".pp.", "pPPp", "pppp"], "star": [".Y.", "YyY", ".Y."], "apple": [".G", "RR", "RR"],
          "coin": ["YY", "Yy"], "flower": ["R.R", ".y.", ".G."]}
 ITEM = None
 ANCHOR = None
@@ -228,15 +229,15 @@ def compose(f="n", dy=0, legs=("down", "down"), hands=("rest", "rest"), mouth="s
 
 # ── any angle ──
 def compose_dir(theta, f="n", mouth="smile", dy=0,
-                legs=((-4.5, 0, 0), (4.5, 0, 0)), arms=((-14.5, 0, 0), (14.5, 0, 0)), ground=None, carry=None):
+                legs=((-4.5, 0, 0), (4.5, 0, 0)), arms=((-14.5, 0, 0), (14.5, 0, 0)), ground=None, carry=None, head=False):
     g = blank()
     th = math.radians(theta); c, s = math.cos(th), math.sin(th)
     by = body_top(f) + sdy(dy)
     bh = len(tbody(theta, *SQ[f])[0])
     bottom = by + bh - 1
     for x, z, lift in sorted(legs, key=lambda l: -l[0] * s + l[1] * c):
-        xt, zt = x * 0.67, z * 0.35          # a shorter stride than the big cloud, so the legs stay apart
-        lx = round(CX - 0.5 + xt * c + zt * s)
+        xt, zt = x * 0.67, z * 0.2           # a short stride: at 3/4 the legs keep an even gap (4 to 6 px)
+        lx = CX + math.floor(xt * c + zt * s + 0.5)   # same columns as the standing legs when facing you
         foot = TH - 1 - (max(1, round(lift * 0.5)) if lift else 0)
         line(g, lx, bottom + 1, lx, foot - 1, "L")
         if s > .35: put(g, ["LL"], lx, foot)
@@ -261,18 +262,21 @@ def compose_dir(theta, f="n", mouth="smile", dy=0,
     paste_body(g, theta, f, mouth, by)
     for d, x, sh, hand in sorted(parts):
         if d >= -.5: draw_arm(x, sh, hand, True)
+    if head:
+        top = min(y for y in range(TH) for x in range(CX - 1, CX + 2) if g[y][x] != ".")
+        place_item(g, CX + .5, top + 1)
     if ground: place_item(g, CX + .5, TH, over=False)
     return g
 
-def compose_turn(theta, f="n", mouth="smile"): return compose_dir(theta, f, mouth)
+def compose_turn(theta, f="n", mouth="smile", head=False): return compose_dir(theta, f, mouth, head=head)
 
-def walk_pose(theta, p):
+def walk_pose(theta, p, head=False):
     Z, A = anim.STRIDE, anim.SWING
     if p == 0: legs, arms, dy = ((-4.5, Z, 0), (4.5, -Z, 0)), ((-14.5, -A, 0), (14.5, A, -1)), 0
     elif p == 1: legs, arms, dy = ((-4.5, 0, 0), (4.5, 0, 2)), ((-14.5, 0, 0), (14.5, 0, 0)), -1
     elif p == 2: legs, arms, dy = ((-4.5, -Z, 0), (4.5, Z, 0)), ((-14.5, A, -1), (14.5, -A, 0)), 0
     else: legs, arms, dy = ((-4.5, 0, 2), (4.5, 0, 0)), ((-14.5, 0, 0), (14.5, 0, 0)), -1
-    return compose_dir(theta, dy=dy, legs=legs, arms=arms)
+    return compose_dir(theta, dy=dy, legs=legs, arms=arms, head=head)
 
 def pose(k):
     global ANCHOR

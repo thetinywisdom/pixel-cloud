@@ -2,7 +2,7 @@
 
 export type Size = 'default' | 'tiny';
 export type Direction = 'down' | 'down-right' | 'right' | 'up-right' | 'up' | 'up-left' | 'left' | 'down-left';
-export type Group = 'basic' | 'emote' | 'expression' | 'pickup' | 'walk' | 'face' | 'turn';
+export type Group = 'basic' | 'emote' | 'expression' | 'pickup' | 'walk' | 'face' | 'carry-walk' | 'carry-face' | 'turn';
 export interface CustomColor { light?: string; mid?: string; shade?: string; mouth?: string; limbs?: string }
 export type Color = string | CustomColor;
 export type ItemSource = string | CanvasImageSource | null;
@@ -33,12 +33,16 @@ export interface Cloud {
   readonly facing: Direction;
   /** True while a play-once animation runs. */
   readonly busy: boolean;
+  /** True while it carries the item on its head (after keep-item); walking and standing then carry it. */
+  readonly carrying: boolean;
   play(name: string, opts?: PlayOptions): Cloud;
-  /** Walk toward (dx, dy) in 8 directions, or stand when both are 0. Returns the direction. */
+  /** Walk toward (dx, dy) in 8 directions, or stand when both are 0. While carrying, the item rides on
+   *  its head. Waits during play-once animations and while showing an item. Returns the direction. */
   move(dx: number, dy: number): Direction;
   face(dir: Direction): Cloud;
   setColor(color: Color): Cloud;
   setItem(item: ItemSource): Cloud;
+  setCarrying(on: boolean): Cloud;
   setSize(size: Size): Cloud;
   /** Where the carried item goes in this frame (frame pixels; bottom centre), or null. */
   anchor(time?: number): Anchor | null;

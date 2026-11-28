@@ -48,6 +48,16 @@ for t, d in DIRS.items():
     SETS[f"walk-{d}"] = timed([(p * 25, walk_pose(t, p)) for p in range(4)], WALK_DUR)
     SETS[f"face-{d}"] = [(compose_turn(t), 0)]
 SETS["turn"] = timed([(i * 12.5, compose_turn(t)) for i, (t, _) in enumerate(VIEWS)], 2.4)
+# Carrying something on its head: the same walks and views, plus an item anchor on top of the head.
+def with_anchor(fn):
+    anim.ANCHOR = None; g = fn()
+    return g, (dict(anim.ANCHOR) if anim.ANCHOR else None)
+for t, d in DIRS.items():
+    fr = [with_anchor(lambda p=p: walk_pose(t, p, head=True)) for p in range(4)]
+    SETS[f"carry-walk-{d}"] = timed([(p * 25, g) for p, (g, _) in enumerate(fr)], WALK_DUR); ANCHORS[f"carry-walk-{d}"] = [a for _, a in fr]
+    g, a = with_anchor(lambda: compose_turn(t, head=True)); SETS[f"carry-face-{d}"] = [(g, 0)]; ANCHORS[f"carry-face-{d}"] = [a]
+fr = [with_anchor(lambda t=t: compose_turn(t, head=True)) for t, _ in VIEWS]
+SETS["carry-turn"] = timed([(i * 12.5, g) for i, (g, _) in enumerate(fr)], 2.4); ANCHORS["carry-turn"] = [a for _, a in fr]
 
 # ── cloud.css ──
 def mm_vars(c): return f"--t1: {c[2]}; --t2: {c[3]}; --t3: {c[4]}; --k: {c[5]}; --limb: {c[6]};"
@@ -94,8 +104,10 @@ css.append("""/* Item overlay for the pick-up clips. Put <i class="cloud__item c
 .cloud--paused .cloud__item { animation-play-state: paused !important; }""")
 for n, rows in PROPS.items():
     css.append(f".cloud__item--{n} {{ --odd: {len(rows[0]) % 2}; }}\n.cloud__item--{n}::before {{ box-shadow: {item_shadow(n)}; }}")
-for key, title, desc, dur, frames in PICKUP:
+for key in ANCHORS:
     total = sum(ms for _, ms in SETS[key])
+    if not total:             # a still (carry-face-*): no animation
+        css.append(f".cloud--{key} .cloud__item {{ {item_css(ANCHORS[key][0])} animation: none; }}"); continue
     acc, lines = 0, []
     for (g, ms), a in zip(SETS[key], ANCHORS[key]):
         lines.append(f"  {round(acc / total * 100, 3)}% {{ {item_css(a)} }}"); acc += ms
@@ -125,6 +137,8 @@ LAYOUT = {
     "emotes": [k for k, *_ in EMOTES],
     "expressions": [k for k, *_ in EXPRESSIONS],
     "pickup": [k for k, *_ in PICKUP],
+    "carry-walk-8dir": [f"carry-walk-{d}" for d in DIRS.values()],
+    "carry-face-8dir": ["carry-turn"],
 }
 for item in BAKE_ITEMS:
     LAYOUT[f"pickup-{item}"] = [f"{k}-{item}" for k, *_ in PICKUP]
@@ -221,7 +235,7 @@ requestAnimationFrame(tick);
 
 # ── app assets: one animated file per animation, transparent, pre-scaled so they stay crisp ──
 APP_SCALE = 8            # 60x38 sprite pixels -> 480x304 image pixels
-ONCE = {"jump", "thumb", "peace", "point", "shrug", "sit", "pickup", "keep-item", "surprise", "spin", "turn"}
+ONCE = {"jump", "thumb", "peace", "point", "shrug", "sit", "pickup", "keep-item", "take-item", "put-down", "surprise", "spin", "turn"}
 def frames_rgba(name, pal):
     return [to_img(g, pal).resize((W * APP_SCALE, H * APP_SCALE), Image.NEAREST) for g, _ in SETS[name]]
 def pixels(im):
@@ -401,9 +415,15 @@ The CSS file is large (every frame is written out as box-shadows). For a game wi
 
 ### Picking things up (any item)
 
-Four clips make the pick-up flow: play `pickup` once (turn away, squat, grab, turn round holding the item),
-loop `show-item` while the user decides, play `keep-item` once if they keep it, then loop `carry-item`
-instead of `idle`.
+The pick-up flow: play `pickup` once (turn away, squat, grab, turn round holding the item), loop `show-item`
+while the user decides, then either
+- **keep it:** play `keep-item` once (onto the head), then loop `carry-item` instead of `idle`. While carrying,
+  walk with `carry-walk-<dir>` and stand facing a way with `carry-face-<dir>` (sheets `carry-walk-8dir` and
+  `carry-face-8dir`): the same frames as the plain walks, with the item anchor on top of the head; or
+- **put it back:** play `put-down` once (turn away, squat, set it on the ground, turn back). The item is on the
+  ground between the feet in the last frame; after that, draw it yourself as a thing lying there.
+
+To put down something being carried, play `take-item` (from the head back into the hand) and then `put-down`.
 
 These clips have no item drawn in. Each frame has an **item anchor** instead: where the item's bottom-center
 sits, and whether the item is in front of or behind the cloud (or hidden, while the cloud holds it in front
@@ -415,11 +435,11 @@ the mitten and sit on the head.
   app files multiply by {APP_SCALE}; snapping the left edge to a multiple of {APP_SCALE} px keeps pixel-art items
   on the cloud's pixel grid.
 - Sample items are in `png/items/` and `app/items/`: {", ".join(PROPS)}. Items up to about 8 sprite pixels
-  wide look right; wider ones get covered by the legs while on the ground.
+  wide (4 for the tiny size) look right; wider ones get covered by the legs while on the ground.
 - In CSS, add the item as a child: `<div class="cloud cloud--pickup"><i class="cloud__item cloud__item--pebble"></i></div>`,
   or put your own `<img>` inside `<i class="cloud__item">`.
-- Ready-made example with the pebble drawn in: clips named `pickup-pebble`, `show-item-pebble`,
-  `keep-item-pebble`, `carry-item-pebble` (sheet `pickup-pebble`). To bake other items the same way, add
+- Ready-made example with the pebble drawn in: the pick-up clips with `-pebble` added to their names
+  (`pickup-pebble`, `show-item-pebble`, `put-down-pebble` ...; sheet `pickup-pebble`). To bake other items the same way, add
   them to `BAKE_ITEMS` in `source/export.py`; to draw a new item, add it to `PROPS` in `source/anim.py`.
 
 ## 3. App assets (iOS and Android apps, any framework)

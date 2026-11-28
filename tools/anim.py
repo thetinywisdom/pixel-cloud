@@ -259,10 +259,10 @@ def oline(g, x0, y0, x1, y1, ch):
 
 def compose_dir(theta, f="n", mouth="smile", dy=0,
                 legs=((-4.5, 0, 0), (4.5, 0, 0)), arms=((-14.5, 0, 0), (14.5, 0, 0)),
-                ground=None, carry=None):
+                ground=None, carry=None, head=False):
     """Draws the cloud facing theta degrees. legs: (x, z, lift); arms: (x, hand z, hand dy[, hand x shift]).
     x runs across the body, z runs forward (the way the face points).
-    ground: the item lies between the feet. carry: the item rests on the x > 0 hand."""
+    ground: the item lies between the feet. carry: the item rests on the x > 0 hand. head: on its head."""
     g = blank(W, H)
     th = math.radians(theta); c, s = math.cos(th), math.sin(th)
     CX, by = 30, H - 28 + dy
@@ -299,22 +299,25 @@ def compose_dir(theta, f="n", mouth="smile", dy=0,
             if ch != "." and 0 <= by + y < H: g[by + y][CX - GAX + x] = ch
     for d, sx_, sh, hand in sorted(parts):
         if d >= -.5: draw_arm(sx_, sh, hand, True)
+    if head:                  # perched on the top of the head, riding the walk's bob (as in compose)
+        top = min(y for y in range(H) for x in range(CX - 2, CX + 2) if g[y][x] != ".")
+        place_item(g, CX, top + 1)
     if ground:                # between the feet, behind every part of the cloud
         place_item(g, CX, H, over=False)
     return g
 
-def compose_turn(theta, f="n", mouth="smile"):
-    return compose_dir(theta, f, mouth)
+def compose_turn(theta, f="n", mouth="smile", head=False):
+    return compose_dir(theta, f, mouth, head=head)
 
 STRIDE, SWING = 4, 4
-def walk_pose(theta, p):
+def walk_pose(theta, p, head=False):
     """4-frame walk: contact, passing (body up, back foot lifted), contact, passing."""
     Z, A = STRIDE, SWING
     if p == 0: legs, arms, dy = ((-4.5, Z, 0), (4.5, -Z, 0)), ((-14.5, -A, 0), (14.5, A, -1)), 0
     elif p == 1: legs, arms, dy = ((-4.5, 0, 0), (4.5, 0, 2)), ((-14.5, 0, 0), (14.5, 0, 0)), -1
     elif p == 2: legs, arms, dy = ((-4.5, -Z, 0), (4.5, Z, 0)), ((-14.5, A, -1), (14.5, -A, 0)), 0
     else: legs, arms, dy = ((-4.5, 0, 2), (4.5, 0, 0)), ((-14.5, 0, 0), (14.5, 0, 0)), -1
-    return compose_dir(theta, dy=dy, legs=legs, arms=arms)
+    return compose_dir(theta, dy=dy, legs=legs, arms=arms, head=head)
 
 R = ("rest", "rest")
 ANIMS = [
@@ -449,13 +452,33 @@ KEEP_STEPS = [
 ]
 CARRY_STEPS = [(600, dict(prop="head")), (600, dict(prop="head", f="t")),
                (600, dict(prop="head")), (600, dict(prop="head", f="s"))]
+TAKE_STEPS = [                                                               # the reverse of keeping it
+    (250, dict(prop="head")),
+    (450, dict(hands=("rest", "head"), prop="head")),                        # reaches up and takes it
+    (250, dict(hands=("rest", "up2"), prop="hand", f="t")),                  # halfway down
+    (350, dict(SHOW)),                                                       # holding it out again
+]
+PUTDOWN_STEPS = [                                                            # the reverse of picking it up
+    (300, dict(SHOW)),
+    (65, dict(theta=315, arms=HOLD, carry=True)), (65, dict(theta=270, arms=HOLD, carry=True)),
+    (65, dict(theta=225, arms=HOLD, carry=True)),                        # turns away, item in hand
+    (300, dict(theta=180, arms=HOLD)),                                   # back to you, holding it in front
+    (300, dict(theta=180, f="s", dy=3, legs=WIDE, arms=GRAB)),           # squats
+    (450, dict(theta=180, f="s", dy=4, legs=WIDE, arms=REACH, ground=True)),   # sets it down
+    (250, dict(theta=180, f="s", dy=1, ground=True)),                    # lets go, still looking at it
+    (300, dict(theta=180, ground=True)),                                 # stands
+    (65, dict(theta=135, ground=True)), (65, dict(theta=90, ground=True)), (65, dict(theta=45, ground=True)),
+    (400, dict(theta=0, ground=True)),                                   # facing you, the item at its feet
+]
 PICKUP = [
   ("pickup", "Pick up", "Turns its back, leans to look, squats and reaches, then turns on round holding the item up.", *timeline(PICKUP_STEPS)),
   ("show-item", "Show", "Holds the item up on one mitten while it talks. Loops until the user decides.", *timeline(SHOW_STEPS)),
   ("keep-item", "Keep", "If the user keeps it: lifts the item up and sets it on its head.", *timeline(KEEP_STEPS)),
   ("carry-item", "Carry", "Idles with the item riding on its head.", *timeline(CARRY_STEPS)),
+  ("take-item", "Take off head", "Takes the carried item down from its head and holds it out again.", *timeline(TAKE_STEPS)),
+  ("put-down", "Put down", "If the user does not keep it: turns away, squats, sets the item on the ground and turns back.", *timeline(PUTDOWN_STEPS)),
 ]
-FULL_STEPS = PICKUP_STEPS[:-1] + SHOW_STEPS * 2 + KEEP_STEPS[1:] + CARRY_STEPS
+FULL_STEPS = PICKUP_STEPS[:-1] + SHOW_STEPS * 2 + KEEP_STEPS[1:] + CARRY_STEPS + TAKE_STEPS[1:] + PUTDOWN_STEPS[1:]
 
 ALL_ANIMS = ANIMS + EMOTES + EXPRESSIONS + PICKUP
 

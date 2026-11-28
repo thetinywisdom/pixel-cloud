@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<p>Arrows / WASD walk · Space pick up · K keep · E emote · T tiny / default size</p>
+<p>Arrows / WASD walk · Space pick up · K keep (on its head) · X put down · E emote · T tiny / default size</p>
 <canvas id="c"></canvas>
 <script type="module">
   import { createCloud, drawItem, animationNames } from '../src/cloud.js';
@@ -27,7 +27,11 @@
       const near = items.find((it) => Math.hypot(it.x - x, it.y - y) < 8);
       if (near) { held = near; items.splice(items.indexOf(near), 1); cloud.setItem(near.name); x = near.x; y = near.y; cloud.play('pickup', { then: 'show-item' }); }
     }
-    if (k === 'k' && cloud.animation === 'show-item') cloud.play('keep-item', { then: 'carry-item' });
+    if (k === 'k' && cloud.animation === 'show-item') cloud.play('keep-item');            // then it carries it everywhere
+    if (k === 'x' && !cloud.busy && held) {                                                // put it back on the ground
+      const putDown = () => cloud.play('put-down', { then: () => { items.push({ name: held.name, x, y }); held = null; cloud.face('down'); } });
+      if (cloud.carrying) cloud.play('take-item', { then: putDown }); else if (cloud.animation === 'show-item') putDown();
+    }
     if (k === 'e' && !cloud.busy) { const em = animationNames(cloud.size, 'emote'); cloud.play(em[Math.floor(Math.random() * em.length)], { once: true }); }
     if (k === 't') cloud.setSize(cloud.size === 'tiny' ? 'default' : 'tiny');
     if (k.startsWith('arrow') || k === ' ') e.preventDefault();
@@ -39,12 +43,10 @@
     canvas.width = Math.ceil(innerWidth / PX); canvas.height = Math.ceil(innerHeight / PX);
     const dx = (keys.has('arrowright') || keys.has('d')) - (keys.has('arrowleft') || keys.has('a'));
     const dy = (keys.has('arrowdown') || keys.has('s')) - (keys.has('arrowup') || keys.has('w'));
-    const carrying = cloud.animation === 'carry-item' || cloud.animation === 'show-item';
-    if (!cloud.busy && (dx || dy)) {
-      if (carrying) { items.push({ name: held.name, x: x + 10, y }); held = null; }   // no carrying walk yet: put it down
+    if (!cloud.busy && cloud.animation !== 'show-item' && (dx || dy)) {            // it waits while showing an item
       const v = 30 / Math.hypot(dx, dy); x += dx * v * dt; y += dy * v * 0.75 * dt;
     }
-    if (!carrying || dx || dy) cloud.move(dx, dy);
+    cloud.move(dx, dy);                                                             // carries the item on its head
     g.clearRect(0, 0, canvas.width, canvas.height);
     const sprites = [...items.map((it) => ({ y: it.y, draw: () => drawItem(g, it.name, it.x, it.y, { size: cloud.size }) })),
                      { y, draw: () => cloud.draw(g, x, y) }];

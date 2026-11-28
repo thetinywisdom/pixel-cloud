@@ -558,6 +558,449 @@
               "layer": "front"
             }
           ]
+        },
+        {
+          "name": "take-item",
+          "row": 4,
+          "frames": 4,
+          "durationsMs": [
+            250,
+            450,
+            250,
+            350
+          ],
+          "itemAnchors": [
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 30.5,
+              "y": 13,
+              "layer": "front"
+            },
+            {
+              "x": 30.5,
+              "y": 18,
+              "layer": "front"
+            }
+          ]
+        },
+        {
+          "name": "put-down",
+          "row": 5,
+          "frames": 13,
+          "durationsMs": [
+            300,
+            65,
+            65,
+            65,
+            300,
+            300,
+            450,
+            250,
+            300,
+            65,
+            65,
+            65,
+            400
+          ],
+          "itemAnchors": [
+            {
+              "x": 30.5,
+              "y": 18,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 17,
+              "layer": "front"
+            },
+            {
+              "x": 13.5,
+              "y": 17,
+              "layer": "front"
+            },
+            {
+              "x": 11.5,
+              "y": 17,
+              "layer": "front"
+            },
+            null,
+            null,
+            {
+              "x": 18.5,
+              "y": 28,
+              "layer": "behind"
+            },
+            {
+              "x": 18.5,
+              "y": 28,
+              "layer": "behind"
+            },
+            {
+              "x": 18.5,
+              "y": 28,
+              "layer": "behind"
+            },
+            {
+              "x": 18.5,
+              "y": 28,
+              "layer": "behind"
+            },
+            {
+              "x": 18.5,
+              "y": 28,
+              "layer": "behind"
+            },
+            {
+              "x": 18.5,
+              "y": 28,
+              "layer": "behind"
+            },
+            {
+              "x": 18.5,
+              "y": 28,
+              "layer": "behind"
+            }
+          ]
+        }
+      ]
+    },
+    "carry-walk-8dir": {
+      "file": "carry-walk-8dir.png",
+      "rows": [
+        {
+          "name": "carry-walk-down",
+          "row": 0,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "itemAnchors": [
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            }
+          ]
+        },
+        {
+          "name": "carry-walk-down-right",
+          "row": 1,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "itemAnchors": [
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            }
+          ]
+        },
+        {
+          "name": "carry-walk-right",
+          "row": 2,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "itemAnchors": [
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            }
+          ]
+        },
+        {
+          "name": "carry-walk-up-right",
+          "row": 3,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "itemAnchors": [
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            }
+          ]
+        },
+        {
+          "name": "carry-walk-up",
+          "row": 4,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "itemAnchors": [
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            }
+          ]
+        },
+        {
+          "name": "carry-walk-up-left",
+          "row": 5,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "itemAnchors": [
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            }
+          ]
+        },
+        {
+          "name": "carry-walk-left",
+          "row": 6,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "itemAnchors": [
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            }
+          ]
+        },
+        {
+          "name": "carry-walk-down-left",
+          "row": 7,
+          "frames": 4,
+          "durationsMs": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "itemAnchors": [
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 13,
+              "layer": "front"
+            }
+          ]
+        }
+      ]
+    },
+    "carry-face-8dir": {
+      "file": "carry-face-8dir.png",
+      "rows": [
+        {
+          "name": "carry-turn",
+          "row": 0,
+          "frames": 8,
+          "durationsMs": [
+            300,
+            300,
+            300,
+            300,
+            300,
+            300,
+            300,
+            300
+          ],
+          "itemAnchors": [
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            },
+            {
+              "x": 18.5,
+              "y": 14,
+              "layer": "front"
+            }
+          ]
         }
       ]
     },
@@ -615,6 +1058,37 @@
             600,
             600,
             600
+          ]
+        },
+        {
+          "name": "take-item-pebble",
+          "row": 4,
+          "frames": 4,
+          "durationsMs": [
+            250,
+            450,
+            250,
+            350
+          ]
+        },
+        {
+          "name": "put-down-pebble",
+          "row": 5,
+          "frames": 13,
+          "durationsMs": [
+            300,
+            65,
+            65,
+            65,
+            300,
+            300,
+            450,
+            250,
+            300,
+            65,
+            65,
+            65,
+            400
           ]
         }
       ]

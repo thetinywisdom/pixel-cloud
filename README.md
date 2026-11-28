@@ -7,10 +7,10 @@ A pixel-art cloud character with a mouth and no eyes, in two sizes:
 | `default` | 60 × 38 px | about 29 px | apps, mascots, bigger pixel art |
 | `tiny` | 36 × 28 px | 15 px (16 at most) | small pixel towns, where a person is about 5 × 15 px |
 
-Both sizes have the same 41 animations: idle, an 8-direction walk and standing views, a full turnaround,
+Both sizes have the same 60 animations: idle, an 8-direction walk and standing views, a full turnaround,
 gestures (wave, cheer, thumbs up, peace, point, shrug, jump), emotes (sit, love, laugh, dance, sleep,
 surprised, spin), expressions (excited, sad with rain, angry thunderstorm, confused darkening) and picking
-up any item (pick up, show, keep, carry). 8 colorways, baby blue by default, or any colours you like.
+up any item (pick up, show, then keep it on its head or put it back down; it walks with it on its head). 8 colorways, baby blue by default, or any colours you like.
 
 There are three ways to use it, from easiest to most hands-on:
 
@@ -103,7 +103,8 @@ Use a canvas with `image-rendering: pixelated` and draw at whole-number scales s
 | `cloud.anchor()` | Where the carried item sits in the current frame, for drawing your own. |
 | `cloud.frame()` | The current frame as a canvas (to upload as a texture in a WebGL engine). |
 | `drawItem(ctx, name, x, y, { size, scale })` | Draws a built-in item on its own, e.g. lying on the ground. |
-| `animationNames(size, group)` | The animation names; groups: `basic`, `emote`, `expression`, `pickup`, `walk`, `face`, `turn`. |
+| `animationNames(size, group)` | The animation names; groups: `basic`, `emote`, `expression`, `pickup`, `walk`, `face`, `carry-walk`, `carry-face`, `turn`. |
+| `cloud.carrying`, `cloud.setCarrying(on)` | Whether it has the item on its head (set by `keep-item`, cleared by `take-item`). |
 | `directionFor(dx, dy)`, `COLORWAYS`, `DIRECTIONS`, `ITEMS` | Helpers and lists. |
 
 Types are in `src/cloud.d.ts`.
@@ -111,14 +112,24 @@ Types are in `src/cloud.d.ts`.
 ### Picking something up
 
 ```js
-cloud.setItem('pebble');                              // or any image: cloud.setItem(myImage)
-cloud.play('pickup', { then: 'show-item' });          // turns away, squats, grabs, turns back holding it
+cloud.setItem('pebble');                // or any image: cloud.setItem(myImage)
+cloud.play('pickup');                   // turns away, squats, grabs, turns back, then holds it up (show-item)
+
 // the user keeps it:
-cloud.play('keep-item', { then: 'carry-item' });      // puts it on its head, then idles carrying it
+cloud.play('keep-item');                // puts it on its head; from now on cloud.carrying is true and
+                                        // move() walks and stands with the item riding on its head
+
+// or the user does not keep it:
+cloud.play('put-down', { then: () => { /* the item now lies at the cloud's feet: draw it there */ } });
+
+// putting down something it carries: take it off its head first
+cloud.play('take-item', { then: () => cloud.play('put-down') });
 ```
 
+While it shows an item (`show-item`), `move()` waits for one of the two choices.
+
 The animations hold no item, only where it goes in each frame (on the ground between the feet, in the
-mitten, on the head), so any item works. Items about 3 px wide suit the tiny size, up to about 8 px the
+mitten, on the head), so any item works. Items up to about 4 px wide suit the tiny size, up to about 8 px the
 default size.
 
 ### In the tiny-characters town
@@ -136,7 +147,9 @@ you.draw = (g, s) => cloud.draw(g, s.x, s.y);
 - Basics: `idle`, `walk` (in place), `jump`, `wave`, `cheer`, `thumb`, `peace`, `point`, `shrug`
 - Emotes: `sit`, `love`, `laugh`, `dance`, `sleep`, `surprise`, `spin`
 - Expressions: `excited`, `sad`, `angry`, `confused`
-- Pick-up: `pickup`, `show-item`, `keep-item`, `carry-item`
+- Pick-up: `pickup`, `show-item`, `keep-item`, `carry-item`, `take-item`, `put-down`
+- Carrying: `carry-walk-<dir>` and `carry-face-<dir>` (picked for you by `move()` and `face()` while carrying),
+  `carry-turn`
 - Moving: `walk-<dir>` and `face-<dir>` for `down`, `down-right`, `right`, `up-right`, `up`, `up-left`,
   `left`, `down-left`; `turn` spins through all 8 views
 
@@ -159,8 +172,8 @@ Their READMEs have the details.
 Serve the package folder (`python3 -m http.server`) and open:
 
 - `examples/index.html`: every animation of both sizes, with colour and item pickers
-- `examples/game.html`: walk around with the arrow keys, pick things up (Space), keep them (K), emote (E),
-  switch size (T)
+- `examples/game.html`: walk around with the arrow keys, pick things up (Space), keep them on its head (K)
+  and walk with them, put them back down (X), emote (E), switch size (T)
 
 ## Changing the character
 

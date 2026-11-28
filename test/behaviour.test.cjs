@@ -16,6 +16,15 @@ const { openPage, chromium } = require('./serve.cjs');
     out.walk = c.move(1, 1); out.walkAnim = c.animation; out.stop = (c.move(0, 0), c.animation);
     c.face('down'); out.faceDown = c.animation;
     let called = false; c.play('wave', { once: true, then: () => { called = true; } }); step(1300); out.thenFn = called;
+    // carrying: keep -> walks and stands with it on the head; take + put-down -> empty-handed again
+    const k = createCloud({ size: 'default', now, item: 'pebble' }); const kstep = (ms) => { t += ms; k.draw(new OffscreenCanvas(60, 40).getContext('2d'), 30, 38); };
+    k.play('pickup'); kstep(3400); out.afterPickupDefault = k.animation;
+    out.waitsWhileShowing = (k.move(1, 0), k.animation);
+    k.play('keep-item'); kstep(1300); out.afterKeepDefault = k.animation; out.carrying = k.carrying;
+    out.carryWalk = (k.move(-1, 0), k.animation); out.carryHead = k.anchor();
+    out.carryStop = (k.move(0, 0), k.animation);
+    k.play('take-item', { then: () => k.play('put-down') }); kstep(1400); out.afterTake = k.animation; kstep(3300);
+    out.afterPutDown = k.animation; out.carryingAfter = k.carrying; out.walkAfter = (k.move(0, 1), k.animation);
     out.dirs = [[0, 1], [1, 0], [0, -1], [-1, 0], [1, 1], [-1, -1]].map(([x, y]) => directionFor(x, y));
     out.counts = { default: animationNames('default').length, tiny: animationNames('tiny').length, emotes: animationNames('tiny', 'emote') };
     // items: drawing the pebble through the library must equal the kit's pebble sheet

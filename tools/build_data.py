@@ -11,7 +11,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 from build import MM
 
 DIRS = {0: "down", 45: "down-right", 90: "right", 135: "up-right", 180: "up", 225: "up-left", 270: "left", 315: "down-left"}
-ONCE = {"jump", "thumb", "peace", "point", "shrug", "sit", "pickup", "keep-item", "surprise", "spin"}
+ONCE = {"jump", "thumb", "peace", "point", "shrug", "sit", "pickup", "keep-item", "take-item", "put-down", "surprise", "spin"}
 
 BODY_KEYS = str.maketrans("123", "uvw")   # body tones are digits in the generator; letters here, so run counts stay unambiguous
 def rle(g):
@@ -41,6 +41,17 @@ def build(M, label):
         add(f"walk-{d}", timed([(p * 25, M.walk_pose(t, p)) for p in range(4)], M.WALK_DUR), group="walk")
         add(f"face-{d}", [(M.compose_turn(t), 0)], group="face")
     add("turn", timed([(i * 12.5, M.compose_turn(t)) for i, (t, _) in enumerate(M.VIEWS)], 2.4), group="turn")
+    # carrying on the head: the same walks and views with an item anchor on top of the head
+    def with_anchor(fn):
+        M.ANCHOR = None; g = fn()
+        return g, (dict(M.ANCHOR) if M.ANCHOR else None)
+    for t, d in DIRS.items():
+        fr = [with_anchor(lambda p=p: M.walk_pose(t, p, head=True)) for p in range(4)]
+        add(f"carry-walk-{d}", timed([(p * 25, g) for p, (g, _) in enumerate(fr)], M.WALK_DUR), [a for _, a in fr], group="carry-walk")
+        g, a = with_anchor(lambda: M.compose_turn(t, head=True))
+        add(f"carry-face-{d}", [(g, 0)], [a], group="carry-face")
+    fr = [with_anchor(lambda t=t: M.compose_turn(t, head=True)) for t, _ in M.VIEWS]
+    add("carry-turn", timed([(i * 12.5, g) for i, (g, _) in enumerate(fr)], 2.4), [a for _, a in fr], group="turn")
     return {"size": label, "width": M.W, "height": M.H, "frames": frames, "anims": anims,
             "items": {k: [r.translate(BODY_KEYS) for r in v] for k, v in M.PROPS.items()}}
 

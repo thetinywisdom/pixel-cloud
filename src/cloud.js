@@ -20,7 +20,7 @@ export const DIRECTIONS = ['down', 'down-right', 'right', 'up-right', 'up', 'up-
 export const ITEMS = Object.keys(defaultSize.items);
 
 /** Every animation name for a size, optionally only one group:
- *  'basic', 'emote', 'expression', 'pickup', 'walk', 'face', 'turn'. */
+ *  'basic', 'emote', 'expression', 'pickup', 'walk', 'face', 'carry-walk', 'carry-face', 'turn'. */
 export function animationNames(size = 'default', group) {
   const d = dataFor(size);
   return Object.keys(d.anims).filter((n) => !group || d.anims[n].group === group);
@@ -111,7 +111,9 @@ export function drawItem(ctx, name, x, y, { size = 'default', scale = 1 } = {}) 
 export function createCloud({ size = 'default', color = 'babyblue', item = null, anim = 'idle', now } = {}) {
   let d = dataFor(size), pal = paletteFor(color), palKey = JSON.stringify(color);
   const clock = now ?? (() => performance.now());
-  let current = anim, start = clock(), once = false, then = null, facing = 'down', moving = false;
+  let current = anim, start = clock(), once = false, then = null, facing = 'down', moving = false, carrying = false;
+  // what a play-once animation hands over to when no `then` was given
+  const AFTER = { pickup: 'show-item', 'take-item': 'show-item' };
 
   const total = (a) => a.ms.reduce((s, v) => s + v, 0);
   function frameIndex(a, t) {
@@ -127,18 +129,23 @@ export function createCloud({ size = 'default', color = 'babyblue', item = null,
   function advance(t) {           // a play-once animation that has finished hands over to `then`
     const a = d.anims[current];
     if (once && t - start >= total(a)) {
-      const next = then; once = false; then = null;
+      const next = then, done = current; once = false; then = null;
+      if (done === 'keep-item') carrying = true;             // it is on the head now
       if (typeof next === 'function') next(cloud);
-      else play(next ?? standName());
+      else play(next ?? AFTER[done] ?? standName());
     }
   }
-  const standName = () => (facing === 'down' ? 'idle' : `face-${facing}`);
+  const standName = () => (carrying ? (facing === 'down' ? 'carry-item' : `carry-face-${facing}`)
+                                    : (facing === 'down' ? 'idle' : `face-${facing}`));
   function play(name, opts = {}) {
     if (!d.anims[name]) throw new Error(`pixel-cloud: no animation "${name}" (see animationNames())`);
     const sameLoop = name === current && !once && !opts.once && !opts.restart;
     current = name; once = opts.once ?? d.anims[name].once; then = opts.then ?? null;
     if (!sameLoop) start = clock();
-    moving = name.startsWith('walk-');
+    moving = name.startsWith('walk-') || name.startsWith('carry-walk-');
+    if (['basic', 'emote', 'expression', 'pickup'].includes(d.anims[name].group)) facing = 'down';   // these end facing you
+    if (name.startsWith('carry-')) carrying = true;                       // carry-item, carry-walk-*, carry-face-*
+    else if (['pickup', 'show-item', 'take-item', 'put-down'].includes(name)) carrying = false;
     return cloud;
   }
 
@@ -150,23 +157,28 @@ export function createCloud({ size = 'default', color = 'babyblue', item = null,
     get facing() { return facing; },
     /** Is a play-once animation still running? */
     get busy() { return once; },
+    /** Is it carrying something on its head? (set by keep-item; walking and standing then carry it along) */
+    get carrying() { return carrying; },
 
     /** Play an animation. once: stop at the end (defaults per animation: jumps, gestures and the
      *  pick-up play once, the rest loop). then: what to play next (a name or a function), else stand. */
     play,
 
     /** Walk the way (dx, dy) points (8 directions), or stand facing the last way when both are 0.
-     *  Leaves a running play-once animation alone. Returns the direction. */
+     *  While carrying, the item rides on its head. Leaves a running play-once animation alone, and
+     *  waits while it shows an item (until you play keep-item or put-down). Returns the direction. */
     move(dx, dy) {
-      if (once) return facing;
-      if (dx || dy) { facing = directionFor(dx, dy, facing); play(`walk-${facing}`); }
-      else if (moving || current.startsWith('face-')) play(standName());
+      if (once || current === 'show-item') return facing;
+      if (dx || dy) { facing = directionFor(dx, dy, facing); play(`${carrying ? 'carry-' : ''}walk-${facing}`); }
+      else if (moving || current.startsWith('face-') || current.startsWith('carry-face-')) play(standName());
       return facing;
     },
     /** Stand facing a direction (the front view breathes: it plays 'idle'). */
     face(dir) { facing = dir; play(standName()); return cloud; },
     setColor(c) { pal = paletteFor(c); palKey = JSON.stringify(c); return cloud; },
     setItem(it) { item = it; return cloud; },
+    /** Say whether it carries the item on its head (e.g. when a saved game starts with it). */
+    setCarrying(on) { carrying = !!on; if (!once && !moving) play(standName()); return cloud; },
     setSize(s) { d = dataFor(s); if (!d.anims[current]) play('idle'); return cloud; },
 
     /** Where the carried item goes in the current frame, in frame pixels (or null when hidden):

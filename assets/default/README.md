@@ -14,7 +14,7 @@ Copy `cloud.css` into your project and link it. Then:
 <div class="cloud cloud--idle"></div>
 ```
 
-- One class picks the animation: `cloud--idle`, `cloud--walk`, `cloud--jump`, `cloud--wave`, `cloud--cheer`, `cloud--thumb`, `cloud--peace`, `cloud--point`, `cloud--shrug`, `cloud--sit`, `cloud--love`, `cloud--laugh`, `cloud--dance`, `cloud--sleep`, `cloud--surprise`, `cloud--spin`, `cloud--excited`, `cloud--sad`, `cloud--angry`, `cloud--confused`, `cloud--pickup`, `cloud--show-item`, `cloud--keep-item`, `cloud--carry-item`, `cloud--pickup-pebble`, `cloud--show-item-pebble`, `cloud--keep-item-pebble`, `cloud--carry-item-pebble`, `cloud--walk-down`, `cloud--face-down`, `cloud--walk-down-right`, `cloud--face-down-right`, `cloud--walk-right`, `cloud--face-right`, `cloud--walk-up-right`, `cloud--face-up-right`, `cloud--walk-up`, `cloud--face-up`, `cloud--walk-up-left`, `cloud--face-up-left`, `cloud--walk-left`, `cloud--face-left`, `cloud--walk-down-left`, `cloud--face-down-left`, `cloud--turn`.
+- One class picks the animation: `cloud--idle`, `cloud--walk`, `cloud--jump`, `cloud--wave`, `cloud--cheer`, `cloud--thumb`, `cloud--peace`, `cloud--point`, `cloud--shrug`, `cloud--sit`, `cloud--love`, `cloud--laugh`, `cloud--dance`, `cloud--sleep`, `cloud--surprise`, `cloud--spin`, `cloud--excited`, `cloud--sad`, `cloud--angry`, `cloud--confused`, `cloud--pickup`, `cloud--show-item`, `cloud--keep-item`, `cloud--carry-item`, `cloud--take-item`, `cloud--put-down`, `cloud--pickup-pebble`, `cloud--show-item-pebble`, `cloud--keep-item-pebble`, `cloud--carry-item-pebble`, `cloud--take-item-pebble`, `cloud--put-down-pebble`, `cloud--walk-down`, `cloud--face-down`, `cloud--walk-down-right`, `cloud--face-down-right`, `cloud--walk-right`, `cloud--face-right`, `cloud--walk-up-right`, `cloud--face-up-right`, `cloud--walk-up`, `cloud--face-up`, `cloud--walk-up-left`, `cloud--face-up-left`, `cloud--walk-left`, `cloud--face-left`, `cloud--walk-down-left`, `cloud--face-down-left`, `cloud--turn`, `cloud--carry-walk-down`, `cloud--carry-face-down`, `cloud--carry-walk-down-right`, `cloud--carry-face-down-right`, `cloud--carry-walk-right`, `cloud--carry-face-right`, `cloud--carry-walk-up-right`, `cloud--carry-face-up-right`, `cloud--carry-walk-up`, `cloud--carry-face-up`, `cloud--carry-walk-up-left`, `cloud--carry-face-up-left`, `cloud--carry-walk-left`, `cloud--carry-face-left`, `cloud--carry-walk-down-left`, `cloud--carry-face-down-left`, `cloud--carry-turn`.
 - `walk-<dir>` walks and `face-<dir>` stands still facing that way. Directions: down, down-right, right, up-right, up, up-left, left, down-left.
 - Size: `--cloud-px` sets one sprite pixel (default `4px`, use whole numbers). The box is 60 x 38 sprite pixels with the feet on the bottom edge.
 - The storm looks (angry, confused) darken the active colorway with `color-mix()`, so they work in every color.
@@ -37,14 +37,20 @@ The CSS file is large (every frame is written out as box-shadows). For a game wi
 | `actions` | idle, walk, jump, wave, cheer, thumb, peace, point, shrug | frames of that animation (rows are padded with empty cells) |
 | `emotes` | sit, love, laugh, dance, sleep, surprise, spin | same layout |
 | `expressions` | excited, sad, angry, confused | same layout |
-| `pickup` | pickup, show-item, keep-item, carry-item | same layout, no item drawn in |
+| `pickup` | pickup, show-item, keep-item, carry-item, take-item, put-down | same layout, no item drawn in |
 | `pickup-pebble` | the same four clips with the pebble drawn in | same layout |
 
 ### Picking things up (any item)
 
-Four clips make the pick-up flow: play `pickup` once (turn away, squat, grab, turn round holding the item),
-loop `show-item` while the user decides, play `keep-item` once if they keep it, then loop `carry-item`
-instead of `idle`.
+The pick-up flow: play `pickup` once (turn away, squat, grab, turn round holding the item), loop `show-item`
+while the user decides, then either
+- **keep it:** play `keep-item` once (onto the head), then loop `carry-item` instead of `idle`. While carrying,
+  walk with `carry-walk-<dir>` and stand facing a way with `carry-face-<dir>` (sheets `carry-walk-8dir` and
+  `carry-face-8dir`): the same frames as the plain walks, with the item anchor on top of the head; or
+- **put it back:** play `put-down` once (turn away, squat, set it on the ground, turn back). The item is on the
+  ground between the feet in the last frame; after that, draw it yourself as a thing lying there.
+
+To put down something being carried, play `take-item` (from the head back into the hand) and then `put-down`.
 
 These clips have no item drawn in. Each frame has an **item anchor** instead: where the item's bottom-center
 sits, and whether the item is in front of or behind the cloud (or hidden, while the cloud holds it in front
@@ -56,11 +62,11 @@ the mitten and sit on the head.
   app files multiply by 8; snapping the left edge to a multiple of 8 px keeps pixel-art items
   on the cloud's pixel grid.
 - Sample items are in `png/items/` and `app/items/`: pebble, star, apple, coin, flower. Items up to about 8 sprite pixels
-  wide look right; wider ones get covered by the legs while on the ground.
+  wide (4 for the tiny size) look right; wider ones get covered by the legs while on the ground.
 - In CSS, add the item as a child: `<div class="cloud cloud--pickup"><i class="cloud__item cloud__item--pebble"></i></div>`,
   or put your own `<img>` inside `<i class="cloud__item">`.
-- Ready-made example with the pebble drawn in: clips named `pickup-pebble`, `show-item-pebble`,
-  `keep-item-pebble`, `carry-item-pebble` (sheet `pickup-pebble`). To bake other items the same way, add
+- Ready-made example with the pebble drawn in: the pick-up clips with `-pebble` added to their names
+  (`pickup-pebble`, `show-item-pebble`, `put-down-pebble` ...; sheet `pickup-pebble`). To bake other items the same way, add
   them to `BAKE_ITEMS` in `tools/export.py`; to draw a new item, add it to `PROPS` in `tools/anim.py`.
 
 ## 3. App assets (iOS and Android apps, any framework)

@@ -9,6 +9,7 @@ const OUT = process.env.OUT || require('os').tmpdir();
   await p.waitForTimeout(300);
   await p.screenshot({ path: OUT + '/gallery.png', fullPage: false });
   console.log('gallery errors', p.errors);
+  if (p.errors.length) { await b.close(); process.exit(1); }
   p = await openPage(b, '/examples/game.html', {}, { width: 900, height: 520 });
   await p.waitForTimeout(400);
   const k = async (key, ms) => { await p.keyboard.down(key); await p.waitForTimeout(ms); await p.keyboard.up(key); };
@@ -24,5 +25,7 @@ const OUT = process.env.OUT || require('os').tmpdir();
   await p.screenshot({ path: OUT + '/game3.png' });
   await p.keyboard.press('t'); await p.waitForTimeout(300); await p.screenshot({ path: OUT + '/game4.png' });
   console.log('game errors', p.errors);
+  const failed = p.errors.length > 0;
   await b.close();
+  if (failed) process.exit(1);
 })();
